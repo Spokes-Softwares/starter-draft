@@ -13,6 +13,8 @@
   "dependencies": {
     "@repo/db": "workspace:*",
     "@repo/ui": "workspace:*",
+    "@repo/validation": "workspace:*",
+    "zod": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

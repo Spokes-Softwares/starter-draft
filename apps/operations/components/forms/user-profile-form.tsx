@@ -13,12 +13,16 @@ import { CurrentUserProfile } from "@repo/db/queries/user/get-current-user-profi
 import { Label } from "@repo/ui/components/shadcn-ui/label";
 import { useForm, UseFormRegister } from "react-hook-form";
 import { Button } from "@repo/ui/components/shadcn-ui/button";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { userProfileSchema } from "./user-profile-schema";
 
 type UserProfileFormValues = {
   firstName: string;
   lastName: string;
-  newPassword: string;
-  confirmPassword: string;
+  resetPasswordFormSchema: {
+    password: string;
+    confirm: string;
+  };
 };
 
 export default function UserProfileForm({
@@ -32,11 +36,14 @@ export default function UserProfileForm({
     formState: { isDirty, errors },
     reset,
   } = useForm<UserProfileFormValues>({
+    resolver: zodResolver(userProfileSchema),
     defaultValues: {
       firstName: user.firstName,
       lastName: user.lastName,
-      newPassword: "",
-      confirmPassword: "",
+      resetPasswordFormSchema: {
+        password: "",
+        confirm: "",
+      },
     },
   });
 
@@ -45,8 +52,10 @@ export default function UserProfileForm({
 
     reset({
       ...values,
-      newPassword: "",
-      confirmPassword: "",
+      resetPasswordFormSchema: {
+        password: "",
+        confirm: "",
+      },
     });
   }
 
@@ -148,7 +157,7 @@ const ChangePassword = ({
               id="new-password"
               type="password"
               placeholder="New password"
-              {...register("newPassword")}
+              {...register("resetPasswordFormSchema.password")}
             />
           </div>
           <div className="flex flex-col w-full gap-2">
@@ -157,7 +166,7 @@ const ChangePassword = ({
               id="confirm-password"
               type="password"
               placeholder="Confirm new password"
-              {...register("confirmPassword")}
+              {...register("resetPasswordFormSchema.confirm")}
             />
           </div>
         </div>
