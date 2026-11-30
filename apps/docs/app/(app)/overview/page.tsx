@@ -1,35 +1,12 @@
 "use client";
 
-import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@repo/ui/components/shadcn-ui/card";
 import PageHeader from "@repo/ui/shared/page-layouts/pageHeader";
 import PageShell from "@repo/ui/shared/page-layouts/pageShell";
-import { Heading } from "@repo/ui/components/shadcn-ui/heading";
-import ProjectOverview from "../../../components/overview/project-overview";
-import DevelopmentOverview from "../../../components/overview/development-overview";
-import TechnologiesOverview from "../../../components/overview/technologies-overview";
+import ProjectOverview from "@/components/overviews/app/project-overview";
+import DevelopmentOverview from "@/components/overviews/app/development-overview";
+import TechnologiesOverview from "@/components/overviews/app/technologies-overview";
 
-export type OverviewCardContentData = {
-  cardTitle: string;
-  cardContent: React.ReactNode;
-};
 
-export function PhaseCards({
-  cardTitle,
-  cardContent,
-}: OverviewCardContentData) {
-  return (
-    <Card className={`${cardTitle === "Operations App" ? "col-span-2" : ""}`}>
-      <CardHeader>
-        <Heading variant="h4">{cardTitle}</Heading>
-      </CardHeader>
-      <CardContent>{cardContent}</CardContent>
-    </Card>
-  );
-}
 
 export default function OverviewPage() {
   return (

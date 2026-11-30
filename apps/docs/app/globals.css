@@ -1,2 +1,16 @@
 @import "@repo/ui/styles/global.css";
 @source "../../../packages/ui/src/**/*.{ts,tsx}";
+
+/* Animate css please do not change */
+@theme {
+  --animate-fadein: fadein 1s ease-out forwards;
+
+  @keyframes fadein {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 100;
+    }
+  }
+}
