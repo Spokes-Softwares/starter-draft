@@ -1,15 +1,13 @@
-import AnimationFadeIn from "@/components/animation";
 import TenantFuturePhases from "@/components/overviews/tenant/tenant-future-phases";
 import WhatIsTenantPortalSection from "@/components/overviews/tenant/tenant-overview";
 import PageHeader from "@repo/ui/shared/page-layouts/pageHeader";
 import PageShell from "@repo/ui/shared/page-layouts/pageShell";
 
-
 function TenantPortalOverviewContent() {
   return (
     <div className="grid gap-4">
-        <WhatIsTenantPortalSection />
-        <TenantFuturePhases />
+      <WhatIsTenantPortalSection />
+      <TenantFuturePhases />
     </div>
   );
 }

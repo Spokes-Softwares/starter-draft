@@ -7,7 +7,6 @@ import {
 import { Heading } from "@repo/ui/components/shadcn-ui/heading";
 import { OverviewCardContentData, PhaseCards } from "../phase-card";
 
-
 const phaseOneCardContent = [
   {
     cardTitle: "Operations App",

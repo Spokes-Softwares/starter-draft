@@ -1,11 +1,6 @@
-import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@repo/ui/components/shadcn-ui/card";
 import { Heading } from "@repo/ui/components/shadcn-ui/heading";
-import { OverviewTile } from "../ovwerview-tile";
-import AnimationFadeIn from "@/components/animation";
+import { OverviewTile } from "../overview-tile";
+import AnimationFadeIn from "@repo/ui/shared/animations/fadein-animation";
 
 export default function TenantFuturePhases() {
   return (

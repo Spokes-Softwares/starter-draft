@@ -6,8 +6,6 @@ import ProjectOverview from "@/components/overviews/app/project-overview";
 import DevelopmentOverview from "@/components/overviews/app/development-overview";
 import TechnologiesOverview from "@/components/overviews/app/technologies-overview";
 
-
-
 export default function OverviewPage() {
   return (
     <PageShell>
