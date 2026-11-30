@@ -4,52 +4,76 @@ import {
   CardHeader,
 } from "@repo/ui/components/shadcn-ui/card";
 import { Heading } from "@repo/ui/components/shadcn-ui/heading";
+import { OverviewTile } from "../ovwerview-tile";
+import AnimationFadeIn from "@/components/animation";
 
 export default function TenantFuturePhases() {
   return (
-    <Card className="grid gap-4">
-      <CardHeader>
-        <Heading variant="h3" className="underline">
-          Future Tenant Portal Phases - Phase Two
-        </Heading>
-      </CardHeader>
-      <CardContent className="grid gap-4 text-lg font-light">
+    <section className="grid gap-4">
+      <Heading variant="h3" className="underline">
+        Future Tenant Portal Phases - Phase Two
+      </Heading>
+      <section className="grid gap-4 text-lg font-light">
         <p>
           Phase one will simply be the MVP for clients to add and manage their
           assets and hubs. Phase two will deliver better communication within
           their scope, live chat between hubs and their respective tenants.
           Things to expect:
         </p>
-        <ul className="list-disc list-inside  grid gap-2 w-2/3">
-          <li>
-            Improved Communication using live chat: Using the Supabase live chat
-            feature, we can dramatically improve the comminucation between users
-            within their own scope. Tenants will be able to talk to their hubs
-            to manage stock, get updates and generally say hello!
-          </li>
-          <li>
-            Report feature: As stocks go up, assets go in and out of service,
-            some reports may need to be live updated and downloaded. We can use
-            Inngest here to manage background tasks creating the reports. We can
-            use CRON to manage the timings of report creations and availability.
-            Tenants should be able to create their own timings for when their
-            reports are available.
-          </li>
-        </ul>
-        <Heading variant="h4" className="underline">
-          Phase three and onwards
-        </Heading>
-        <p>
-          Things to expect for future phases once initial phases have been
-          completed and the appropriate research has taken place:
-        </p>
-        <ul className="list-disc list-inside">
-          <li>Ordering parts</li>
-          <li>Part fitting tutorials</li>
-          <li>Improved stock management</li>
-          <li>AI integration</li>
-        </ul>
-      </CardContent>
-    </Card>
+        <div className="grid grid-cols-3 gap-4">
+          <AnimationFadeIn delay={500}>
+            <OverviewTile
+              title="Improved communication"
+              data={[
+                "Live chat using Supabase Live Chat feature",
+                "Improved Stock Management",
+              ]}
+            />
+          </AnimationFadeIn>
+          <AnimationFadeIn delay={600}>
+            <OverviewTile
+              title="Reports"
+              data={[
+                "Using CRON for timed monthly, weekely etc reports",
+                "Adjustable by clients",
+                "Inngest for creation in the background",
+              ]}
+            />
+          </AnimationFadeIn>
+          <AnimationFadeIn delay={700}>
+            <OverviewTile
+              title="Ordering parts"
+              data={[
+                "Merging with 3rd party resources for part ordering + invoices",
+                "Stripe or equivalent",
+                "Report creation for parts + stock",
+              ]}
+            />
+          </AnimationFadeIn>
+          <AnimationFadeIn delay={500}>
+            <OverviewTile
+              title="Parts and Fitting"
+              data={["Tutorials on part fittings"]}
+            />
+          </AnimationFadeIn>
+          <AnimationFadeIn delay={600}>
+            <OverviewTile
+              title="Stock Management"
+              data={[
+                "Either create or create a stock management platform",
+                "Integrate platform",
+                "Develop platform",
+              ]}
+            />
+          </AnimationFadeIn>
+          <AnimationFadeIn delay={700}>
+            <OverviewTile
+              title="AI Integration"
+              data={["Using AI to help with questions for parts and tutorials"]}
+            />
+          </AnimationFadeIn>
+        </div>
+      </section>
+    </section>
   );
 }

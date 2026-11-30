@@ -1,13 +1,16 @@
 "use client";
 
+import { cn } from "@repo/ui/lib/utils";
 import { useEffect, useRef, useState } from "react";
 
 export default function AnimationFadeIn({
   children,
   delay = 0,
+  className,
 }: {
   children: React.ReactElement;
   delay?: number;
+  className?: string;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -39,7 +42,10 @@ export default function AnimationFadeIn({
   return (
     <div
       ref={ref}
-      className={isVisible ? "animate-fadein" : "opacity-0"}
+      className={cn(
+        className,
+        `opacity-0${isVisible ? " animate-fadein" : ""}`,
+      )}
       style={isVisible ? { animationDelay: `${delay}ms` } : undefined}
     >
       {children}

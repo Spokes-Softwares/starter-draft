@@ -8,12 +8,8 @@ import PageShell from "@repo/ui/shared/page-layouts/pageShell";
 function TenantPortalOverviewContent() {
   return (
     <div className="grid gap-4">
-      <AnimationFadeIn>
         <WhatIsTenantPortalSection />
-      </AnimationFadeIn>
-      <AnimationFadeIn>
         <TenantFuturePhases />
-      </AnimationFadeIn>
     </div>
   );
 }
