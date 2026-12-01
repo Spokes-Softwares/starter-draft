@@ -1,4 +1,3 @@
-import { AssetDetails } from "@repo/db/queries/get-actions/types";
 import {
   Card,
   CardContent,
@@ -26,7 +25,8 @@ export default function AssetOverviewSection({
           <Heading variant="h3">Maintenance Information</Heading>
         </CardHeader>
         <CardContent>
-          Maintenance information will go here as a list
+          Maintenance information will go here as a list,
+          {createdAt + serviceStatus + referenceTag + assetType}
         </CardContent>
       </Card>
 

@@ -16,8 +16,6 @@ function countForStatus(counts: TenantAssetServiceCount[], status: string) {
 export default function TenantAssetsTabContent({
   assets,
   serviceCounts,
-  tenantName,
-  companyName,
   assetTypes,
 }: {
   assets: Asset[];
