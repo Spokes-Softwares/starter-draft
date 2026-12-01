@@ -34,6 +34,35 @@ export type Database = {
   };
   public: {
     Tables: {
+      asset_service_status_events: {
+        Row: {
+          asset_id: string;
+          changed_at: string;
+          id: string;
+          service_status: string;
+        };
+        Insert: {
+          asset_id: string;
+          changed_at?: string;
+          id?: string;
+          service_status: string;
+        };
+        Update: {
+          asset_id?: string;
+          changed_at?: string;
+          id?: string;
+          service_status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "asset_service_status_events_asset_id_fkey";
+            columns: ["asset_id"];
+            isOneToOne: false;
+            referencedRelation: "assets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       asset_types: {
         Row: {
           asset_type: string;
@@ -475,6 +504,14 @@ export type Database = {
       is_hub_user: { Args: { p_hub_id: string }; Returns: boolean };
       is_operator: { Args: never; Returns: boolean };
       is_tenant: { Args: { p_tenant_id: string }; Returns: boolean };
+      tenant_hub_monthly_in_service_counts: {
+        Args: { p_months?: number; p_tenant_id: string };
+        Returns: {
+          hub_id: string;
+          in_service_count: number;
+          month: string;
+        }[];
+      };
     };
     Enums: {
       [_ in never]: never;

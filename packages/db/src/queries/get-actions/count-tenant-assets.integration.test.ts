@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import {
   HUB_ONE_ID,
-  HUB_THREE_ID,
+  HUB_SEVEN_ID,
   OPERATOR_EMAIL,
   TENANT_ONE_ID,
   TENANT_TWO_ID,
@@ -40,7 +40,7 @@ describe("countTenantAssets", () => {
     const client = await signedInClient(OPERATOR_EMAIL);
     const before = await countTenantAssets(client, TENANT_ONE_ID);
 
-    await insertAsset(HUB_THREE_ID, TENANT_TWO_ID, "Vitest count excluded");
+    await insertAsset(HUB_SEVEN_ID, TENANT_TWO_ID, "Vitest count excluded");
     await insertAsset(HUB_ONE_ID, TENANT_ONE_ID, "Vitest count included");
 
     const after = await countTenantAssets(client, TENANT_ONE_ID);
