@@ -11,18 +11,25 @@ import getCurrentUserProfile from "@repo/db/queries/user/get-current-user-profil
 import { createSupabaseServerClient } from "@repo/db/server";
 import PageHeader from "@repo/ui/shared/page-layouts/pageHeader";
 import PageShell from "@repo/ui/shared/page-layouts/pageShell";
+import {
+  listTenantAssetServiceCounts,
+  TenantAssetServiceCount,
+} from "@repo/db/queries/get-actions/list-tenant-asset-service-counts";
 
 async function TenantDashboardPageContent({
   hubs,
   monthlyInServiceCounts,
+  assetStatusCount,
 }: {
   hubs: tenantHub[];
   monthlyInServiceCounts: HubMonthlyInServiceCount[];
+  assetStatusCount: TenantAssetServiceCount[];
 }) {
   return (
     <TenantDashboardStats
       hubs={hubs}
       monthlyInServiceCounts={monthlyInServiceCounts}
+      assetServiceCount={assetStatusCount}
     />
   );
 }
@@ -37,11 +44,13 @@ export default async function TenantDashboard() {
     return;
   }
 
-  const [assetCount, hubs, monthlyInServiceCounts] = await Promise.all([
-    countTenantAssets(client, tenantId),
-    listHubsForTenant(client, tenantId),
-    listHubMonthlyInServiceCounts(client, tenantId, 6),
-  ]);
+  const [assetCount, hubs, monthlyInServiceCounts, assetStatusCount] =
+    await Promise.all([
+      countTenantAssets(client, tenantId),
+      listHubsForTenant(client, tenantId),
+      listHubMonthlyInServiceCounts(client, tenantId, 6),
+      listTenantAssetServiceCounts(client, tenantId),
+    ]);
 
   const hubCount = hubs.length;
 
@@ -54,6 +63,7 @@ export default async function TenantDashboard() {
       <TenantDashboardPageContent
         hubs={hubs}
         monthlyInServiceCounts={monthlyInServiceCounts}
+        assetStatusCount={assetStatusCount}
       />
     </PageShell>
   );

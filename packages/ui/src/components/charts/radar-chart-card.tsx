@@ -2,41 +2,49 @@
 
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "../shadcn-ui/card";
+import { Card, CardContent, CardFooter } from "../shadcn-ui/card";
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
 } from "../shadcn-ui/chart";
-import { ChartProps } from "./types";
+import { RadarChartData, RadarChartProps } from "./types";
 import { cn } from "../../lib/utils";
+import ChartFooter from "./chart-footer";
+import { ChartHeader } from "./chart-header";
 
 export function ChartRadar({
   className,
-  title,
-  description,
+  heading,
   chartConfig,
   chartData,
-  footerText,
-  footerSubtext,
-}: ChartProps) {
+  footer,
+  showLegend,
+}: RadarChartProps) {
+  function ChartLegend({ chartData }: { chartData: RadarChartData }) {
+    return (
+      <section className="text-xs mx-auto grid grid-cols-3 gap-1.5">
+        {chartData.map((hub, index) => (
+          <div key={index} className="flex flex-row items-center gap-1.5 px-4">
+            <div
+              className="h-2 w-2 shrink-0 rounded-[2px]"
+              style={{ backgroundColor: "var(--chart-1)" }}
+            />
+            <span className="text-muted-foreground">{hub.hubName}</span>
+            <span>{hub.assetCount}</span>
+          </div>
+        ))}
+      </section>
+    );
+  }
+
   return (
     <Card className={cn(className)}>
-      <CardHeader>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{description}</CardDescription>
-      </CardHeader>
+      {heading && <ChartHeader heading={heading} />}
       <CardContent>
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square h-[250px]"
+          className="mx-auto aspect-square h-[250px] w-full"
         >
           <RadarChart
             data={chartData}
@@ -49,18 +57,14 @@ export function ChartRadar({
             <Radar
               dataKey="assetCount"
               fill="var(--chart-1)"
-              fillOpacity={0.6}
+              fillOpacity={0.8}
             />
           </RadarChart>
         </ChartContainer>
       </CardContent>
-      <CardFooter className="flex-col gap-2 text-sm">
-        <div className="flex items-center gap-2 leading-none font-medium">
-          {footerText}
-        </div>
-        <div className="flex items-center gap-2 leading-none text-muted-foreground">
-          {footerSubtext}
-        </div>
+      <CardFooter>
+        {showLegend && <ChartLegend chartData={chartData} />}
+        {footer && <ChartFooter footer={footer} />}
       </CardFooter>
     </Card>
   );

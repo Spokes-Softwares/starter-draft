@@ -1,13 +1,7 @@
 "use client";
 
 import { CartesianGrid, Line, LineChart, XAxis } from "recharts";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-} from "../shadcn-ui/card";
+import { Card, CardContent, CardFooter } from "../shadcn-ui/card";
 import {
   ChartContainer,
   ChartLegend,
@@ -16,28 +10,24 @@ import {
   ChartTooltipContent,
 } from "../shadcn-ui/chart";
 import { cn } from "../../lib/utils";
-import { Heading } from "../shadcn-ui/heading";
-import { ChartProps } from "./types";
+import { LineChartProps } from "./types";
+import ChartFooter from "./chart-footer";
+import { ChartHeader } from "./chart-header";
 
 export function ChartLineMultiple({
   className,
-  title,
-  description,
+  heading,
   chartConfig,
   chartData,
   xAxisKey = "month",
-  footerText,
-  footerSubtext,
+  footer,
   tickFormatter = (value) => value.slice(0, 3),
-}: ChartProps) {
+}: LineChartProps) {
   const lines = Object.keys(chartConfig);
 
   return (
     <Card className={cn(className)}>
-      <CardHeader>
-        <Heading variant="h4">{title}</Heading>
-        <CardDescription>{description}</CardDescription>
-      </CardHeader>
+      {heading && <ChartHeader heading={heading} />}
       <CardContent>
         <ChartContainer
           config={chartConfig}
@@ -74,24 +64,7 @@ export function ChartLineMultiple({
           </LineChart>
         </ChartContainer>
       </CardContent>
-      {(footerText || footerSubtext) && (
-        <CardFooter>
-          <div className="flex w-full items-start gap-2 text-sm">
-            <div className="grid gap-2">
-              {footerText ? (
-                <div className="flex items-center gap-2 leading-none font-medium">
-                  {footerText}
-                </div>
-              ) : null}
-              {footerSubtext ? (
-                <div className="flex items-center gap-2 leading-none text-muted-foreground">
-                  {footerSubtext}
-                </div>
-              ) : null}
-            </div>
-          </div>
-        </CardFooter>
-      )}
+      <CardFooter>{footer && <ChartFooter footer={footer} />}</CardFooter>
     </Card>
   );
 }
