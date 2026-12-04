@@ -17,7 +17,7 @@ export default function TenantPortalOverview() {
     <PageShell>
       <PageHeader
         title="Tenant Portal Documentation"
-        description="Below are the detals of the tenant portal, how it works, what it does and more."
+        description="Below are the details of the tenant portal, how it works, what it does and more."
       />
       <TenantPortalOverviewContent />
     </PageShell>
