@@ -1,6 +1,7 @@
 import { Heading } from "@repo/ui/components/shadcn-ui/heading";
 import { OverviewTile } from "../overview-tile";
 import AnimationFadeIn from "@repo/ui/shared/animations/fadein-animation";
+import { tenantOverviewData } from "./tenant-overview-data";
 
 export default function WhatIsTenantPortalSection() {
   return (
@@ -16,35 +17,12 @@ export default function WhatIsTenantPortalSection() {
           portal is designed for companies to manage their hubs and assets and
           view reports. These actions should include:
         </p>
-        <div className="grid grid-cols-3 gap-4">
-          <AnimationFadeIn delay={500}>
-            <OverviewTile
-              title="Hub Management"
-              data={[
-                "Create and manage new hubs",
-                "Handle user and admin sign up",
-                "View details on hub locations live",
-              ]}
-            />
-          </AnimationFadeIn>
-          <AnimationFadeIn delay={600}>
-            <OverviewTile
-              title="Asset Management"
-              data={[
-                "Bulk or single onboard assets",
-                "Check status' of assets",
-              ]}
-            />
-          </AnimationFadeIn>
-          <AnimationFadeIn delay={700}>
-            <OverviewTile
-              title="Data Management"
-              data={[
-                "Create and manage new hubs",
-                "Handle user and admin sign up",
-              ]}
-            />
-          </AnimationFadeIn>
+        <div className="grid sm:grid-cols-3 gap-4">
+          {tenantOverviewData.map((data, index) => (
+            <AnimationFadeIn delay={500 + index * 100} key={data.key}>
+              <OverviewTile title={data.title} data={data.data}/>
+            </AnimationFadeIn>
+          ))}
         </div>
       </div>
     </section>

@@ -6,10 +6,12 @@ import { useEffect, useRef, useState } from "react";
 export default function AnimationFadeIn({
   children,
   delay = 0,
+  key,
   className,
 }: {
   children: React.ReactElement;
   delay?: number;
+  key?: string;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -47,6 +49,7 @@ export default function AnimationFadeIn({
         `opacity-0${isVisible ? " animate-fadein" : ""}`,
       )}
       style={isVisible ? { animationDelay: `${delay}ms` } : undefined}
+      key={key}
     >
       {children}
     </div>

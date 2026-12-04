@@ -9,6 +9,7 @@ import { cn } from "@repo/ui/lib/utils";
 export type tileProps = {
   title: string;
   data: string[];
+  key?: string;
   className?: string;
 };
 
