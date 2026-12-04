@@ -10,7 +10,6 @@ export default function TenantHubsDataTable({ data }: { data: tenantHub[] }) {
     placeholder: "Filter Hubs...",
   };
   return (
-    <div className="grid gap-4">
       <DataTable
         data={data}
         columns={columns}
@@ -18,6 +17,5 @@ export default function TenantHubsDataTable({ data }: { data: tenantHub[] }) {
         getRowHref={(row) => `/hubs/${row.id}`}
         getRowAriaLabel={(row) => `View ${row.display_name}`}
       />
-    </div>
   );
 }

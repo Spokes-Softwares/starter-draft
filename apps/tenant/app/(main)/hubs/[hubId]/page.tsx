@@ -5,9 +5,17 @@ import { Asset } from "@repo/db/queries/get-actions/types";
 import { createSupabaseServerClient } from "@repo/db/server";
 import PageHeader from "@repo/ui/shared/page-layouts/pageHeader";
 import PageShell from "@repo/ui/shared/page-layouts/pageShell";
+import { Tabs, TabsList, TabsTrigger } from "@repo/ui/components/shadcn-ui/tabs";
 
 async function HubOverviewPageContent({ assets }: { assets: Asset[] }) {
-  return <HubAssetOverview assets={assets} />;
+  return <Tabs defaultValue="overview">
+    <TabsList>
+
+      <TabsTrigger value="overview">Hub Overview</TabsTrigger>
+
+    </TabsList>
+  </Tabs>;
+  // <HubAssetOverview assets={assets} />;
 }
 
 export default async function HubOverviewPage({
