@@ -39,7 +39,7 @@ export default function TenantFuturePhases() {
             <OverviewTile
               title="Ordering parts"
               data={[
-                "Merging with 3rd party resources for part ordering + invoices",
+                "Merging with 3rd party resources for part ordering and invoices",
                 "Stripe or equivalent",
                 "Report creation for parts and stock",
               ]}
