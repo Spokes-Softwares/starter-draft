@@ -1,33 +1,84 @@
-import StatTile, {
-  StatTileProps,
-} from "@repo/ui/components/dashboards/stat-tile";
+import type { HubMonthlyInServiceCount } from "@repo/db/queries/get-actions/list-hub-monthly-in-service-counts";
+import { tenantHub } from "@repo/db/queries/get-actions/types";
+import { resolveDonutChartData } from "@repo/ui/components/charts/donut-chart/resolve-donut-chart-data";
+import { DonutChartCard } from "@repo/ui/components/charts/donut-chart/donut-chart-card";
+import {
+  resolveChartConfig,
+  resolveLineChartData,
+} from "../charts/resolve-line-chart-data";
 
-export default function TenantDashboardStats() {
-  const statTileData = [
-    {
-      title: "Asset vs Hub Spread",
-      data: "Phase 2 - Radar Chart",
-    },
-    {
-      title: "Asset Service Status Spread",
-      data: "Phase 2 - Pie Chart",
-    },
-    {
-      title: "Out of Service Assets",
-      data: "Phase 2",
-    },
-  ] satisfies StatTileProps[];
+import { ChartLineMultiple } from "@repo/ui/components/charts/multi-line-chart-card";
+import { ChartRadar } from "@repo/ui/components/charts/radar-chart-card";
+import resolveRadarChartData from "../charts/resolve-radar-chart-data";
+import { TenantAssetServiceCount } from "@repo/db/queries/get-actions/list-tenant-asset-service-counts";
+
+export default function TenantDashboardStats({
+  hubs,
+  monthlyInServiceCounts,
+  assetServiceCount,
+}: {
+  hubs: tenantHub[];
+  monthlyInServiceCounts: HubMonthlyInServiceCount[];
+  assetServiceCount: TenantAssetServiceCount[];
+}) {
+  const dataToResolve = assetServiceCount.flatMap((asset) => {
+    if (asset.asset_count == null || asset.service_status == null) return [];
+
+    return [
+      {
+        asset_count: asset.asset_count,
+        service_status: asset.service_status,
+      },
+    ];
+  });
+
+  const lineChartData = resolveLineChartData(monthlyInServiceCounts, hubs);
+  const radarChartData = resolveRadarChartData(hubs);
+  const donutChartData = resolveDonutChartData(dataToResolve);
+  const chartConfig = resolveChartConfig(hubs);
 
   return (
-    <div className="grid grid-cols-3 gap-4">
-      {statTileData.map((tile) => (
-        <StatTile title={tile.title} data={tile.data} key={tile.title} />
-      ))}
-      <StatTile
-        className="col-span-3"
-        title="Asset status per hub - 30 day comparison"
-        data="Phase 2 - multi bar chart"
+    <section className="grid gap-4">
+      <div className="grid grid-cols-2 px-20 gap-10">
+        <ChartRadar
+          heading={{
+            title: "Asset to hub spread",
+            description: "See the spread of assets between all of your hubs",
+          }}
+          chartConfig={chartConfig}
+          chartData={radarChartData}
+          showLegend={true}
+        />
+        <DonutChartCard
+          heading={{
+            title: "Assets per service state",
+            description: "View how many assets are in each state of service",
+          }}
+          chartConfig={donutChartData.chartConfig}
+          chartData={donutChartData.slices}
+          innerCount={donutChartData.totalAssets}
+          showLegend={true}
+          donutText="Total Assets"
+          footer={{
+            footerSubText: "footer sub text here",
+            footerText: "footer text here ",
+          }}
+        />
+      </div>
+      <ChartLineMultiple
+        className="w-full"
+        heading={{
+          title: "In service assets",
+          description:
+            "View your in-service assets counts per hub over the last 6 months",
+        }}
+        chartConfig={chartConfig}
+        chartData={lineChartData}
+        footer={{
+          footerSubText: "This is footer sub text",
+          footerText: "This is footer text",
+        }}
       />
-    </div>
+    </section>
   );
 }

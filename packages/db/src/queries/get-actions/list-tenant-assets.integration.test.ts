@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import {
   HUB_ONE_ID,
-  HUB_THREE_ID,
+  HUB_SEVEN_ID,
   HUB_TWO_ID,
   HUB_USER_EMAIL,
   OPERATOR_EMAIL,
@@ -39,10 +39,10 @@ async function insertAsset(
 
 describe("listAssetsForTenant", () => {
   test("01 - operator listing Tenant One sees a Hub One asset and cannot view a Tenant Two asset", async () => {
-    const hubThreeAssetId = await insertAsset(
-      HUB_THREE_ID,
+    const hubSevenAssetId = await insertAsset(
+      HUB_SEVEN_ID,
       TENANT_TWO_ID,
-      "Vitest Hub Three Asset",
+      "Vitest Hub Seven Asset",
     );
     const hubOneAssetId = await insertAsset(
       HUB_ONE_ID,
@@ -56,7 +56,7 @@ describe("listAssetsForTenant", () => {
 
     expect(assets[0]?.id).toBe(hubOneAssetId);
     expect(assets[0]?.tenant_hubs.tenant_id).toBe(TENANT_ONE_ID);
-    expect(ids).not.toContain(hubThreeAssetId);
+    expect(ids).not.toContain(hubSevenAssetId);
   });
 
   test("02 - hub user listing Tenant One sees a Hub One asset and cannot view a Hub Two asset", async () => {

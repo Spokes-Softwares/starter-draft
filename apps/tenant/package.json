@@ -16,7 +16,8 @@
     "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "date-fns": "catalog:"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
