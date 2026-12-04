@@ -18,6 +18,7 @@ async function HubOverviewPageContent({ assets }: { assets: Asset[] }) {
     <Tabs defaultValue="overview">
       <TabsList>
         <TabsTrigger value="overview">Hub Overview</TabsTrigger>
+        <TabsTrigger value="weather">Local Weather</TabsTrigger>
         <TabsTrigger value="settings">Hub Settings</TabsTrigger>
       </TabsList>
       <TabsContent value="overview">

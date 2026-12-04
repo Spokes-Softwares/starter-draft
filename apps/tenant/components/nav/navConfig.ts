@@ -9,8 +9,36 @@ export const tenantSidebarMenuItems: {
     title: "Overview",
     items: [
       { icon: PieChart, label: "Dashboard", href: "/dashboard" },
-      { icon: Map, label: "Hubs", href: "/hubs" },
-      { icon: Bot, label: "Asssets", href: "/assets" },
+      {
+        icon: Map,
+        label: "Hubs",
+        href: "/hubs",
+        dropDownItems: [
+          {
+            label: "Overview",
+            href: "/hubs",
+          },
+          {
+            label: "Locations",
+            href: "/hubs/locations",
+          },
+        ],
+      },
+      {
+        icon: Bot,
+        label: "Assets",
+        href: "/assets",
+        dropDownItems: [
+          {
+            label: "All Assets",
+            href: "/assets",
+          },
+          {
+            label: "Service Types",
+            href: "/assets/service-types",
+          },
+        ],
+      },
     ],
   },
   {
