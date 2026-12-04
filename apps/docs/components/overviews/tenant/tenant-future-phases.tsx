@@ -41,7 +41,7 @@ export default function TenantFuturePhases() {
               data={[
                 "Merging with 3rd party resources for part ordering + invoices",
                 "Stripe or equivalent",
-                "Report creation for parts + stock",
+                "Report creation for parts and stock",
               ]}
             />
           </AnimationFadeIn>
