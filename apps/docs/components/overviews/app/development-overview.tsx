@@ -5,10 +5,7 @@ import {
   AccordionTrigger,
 } from "@repo/ui/components/shadcn-ui/accordion";
 import { Heading } from "@repo/ui/components/shadcn-ui/heading";
-import {
-  OverviewCardContentData,
-  PhaseCards,
-} from "../../app/(app)/overview/page";
+import { OverviewCardContentData, PhaseCards } from "../phase-card";
 
 const phaseOneCardContent = [
   {
@@ -111,7 +108,7 @@ const phaseTwoCardContent = [
 
 export default function DevelopmentOverview() {
   return (
-    <div className="grid gap-4">
+    <section className="grid gap-4">
       <Heading variant="h4" className="underline">
         Development
       </Heading>
@@ -165,6 +162,6 @@ export default function DevelopmentOverview() {
         branch of a company as an example.
         <br />
       </p>
-    </div>
+    </section>
   );
 }

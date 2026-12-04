@@ -13,7 +13,6 @@ async function AssetOverviewPageContent({
   const { created_at, service_status, reference_tag, asset_types } =
     assetDetails;
 
-
   return (
     <AssetOverviewSection
       createdAt={created_at}
