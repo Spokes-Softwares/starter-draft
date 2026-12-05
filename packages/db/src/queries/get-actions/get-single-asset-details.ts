@@ -9,7 +9,7 @@ export async function getSingleAssetDetails(
   const { data } = await client
     .from("assets")
     .select(
-      "id, created_at, service_status, reference_tag, hub_id, asset_types!inner(asset_type), maintenance_records(id, created_at, created_by, metadata, parts, service_type, service_types(type_name))",
+      "id, created_at, reference_tag, hub_id, asset_service_status!inner(service_name), asset_types!inner(asset_type), maintenance_records(id, created_at, created_by, metadata, parts, maintenance_tier, asset_maintenance_tier(maintenance_tier_name))",
     )
     .eq("id", asset_id)
     .order("created_at", {
@@ -20,10 +20,11 @@ export async function getSingleAssetDetails(
     .single()
     .throwOnError();
 
-  const { maintenance_records, ...asset } = data;
+  const { maintenance_records, asset_service_status, ...asset } = data;
 
   return {
     ...asset,
+    service_status: asset_service_status.service_name,
     latest_maintenance_record: maintenance_records[0] ?? null,
   };
 }

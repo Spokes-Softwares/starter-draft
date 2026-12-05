@@ -26,11 +26,13 @@ async function insertAsset(
   hubId: string,
   tenantId: string,
   referenceTag: string,
+  createdAt: string,
 ) {
   const { assetId, assetTypeId } = await insertTestAsset({
     hubId,
     tenantId,
     referenceTag,
+    createdAt,
   });
   createdAssetIds.push(assetId);
   createdAssetTypeIds.push(assetTypeId);
@@ -43,11 +45,13 @@ describe("listAssetsForTenant", () => {
       HUB_SEVEN_ID,
       TENANT_TWO_ID,
       "Vitest Hub Seven Asset",
+      "2099-01-02T00:00:00.000Z",
     );
     const hubOneAssetId = await insertAsset(
       HUB_ONE_ID,
       TENANT_ONE_ID,
       "Vitest Hub One Asset",
+      "2099-01-03T00:00:00.000Z",
     );
 
     const client = await signedInClient(OPERATOR_EMAIL);
@@ -64,11 +68,13 @@ describe("listAssetsForTenant", () => {
       HUB_TWO_ID,
       TENANT_ONE_ID,
       "Vitest Hub Two Asset",
+      "2099-01-02T00:00:00.000Z",
     );
     const hubOneAssetId = await insertAsset(
       HUB_ONE_ID,
       TENANT_ONE_ID,
       "Vitest Hub One Asset",
+      "2099-01-03T00:00:00.000Z",
     );
 
     const client = await signedInClient(HUB_USER_EMAIL);

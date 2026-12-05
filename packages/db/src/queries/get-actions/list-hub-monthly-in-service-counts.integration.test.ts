@@ -10,6 +10,7 @@ import {
 import {
   createAdminTestClient,
   deleteTestAssets,
+  ensureServiceStatus,
   insertTestAsset,
   signedInClient,
 } from "../../integration-tests/test-helpers";
@@ -70,9 +71,13 @@ describe("listHubMonthlyInServiceCounts", () => {
     });
 
     const admin = createAdminTestClient();
+    const outOfServiceId = await ensureServiceStatus(
+      TENANT_ONE_ID,
+      "out of service",
+    );
     await admin.from("asset_service_status_events").insert({
       asset_id: assetId,
-      service_status: "out of service",
+      service_status: outOfServiceId,
       changed_at: flippedAt.toISOString(),
     });
 

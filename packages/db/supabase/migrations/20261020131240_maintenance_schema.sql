@@ -21,7 +21,7 @@ revoke all on function public.is_hub_admin(uuid) from public;
 grant execute on function public.is_hub_admin(uuid) to authenticated;
 
 DROP table if exists public.maintenance_records;
-DROP table if exists public.service_types;
+DROP table if exists public.asset_maintenance_tier;
 DROP table if exists public.parts;
 
 -- Service types are owned at the tenant level
@@ -29,17 +29,18 @@ DROP table if exists public.parts;
 -- Full CRUD for Tenant
 -- Read only for Hubs
 
-CREATE table public.service_types (
+CREATE table public.asset_maintenance_tier (
     id uuid primary key default gen_random_uuid(),
-    type_name text not null,
+    maintenance_tier_name text not null,
     tenant_id uuid not null references public.tenants (id) on delete cascade,
-    created_at timestamptz default now() not null
+    created_at timestamptz default now() not null,
+    metadata jsonb
 );
 
-ALTER TABLE public.service_types enable row level security;
+ALTER TABLE public.asset_maintenance_tier enable row level security;
 
-CREATE policy "Operators, Tenants, Hub Admins and Hub Users can view service_types"
-on public.service_types
+CREATE policy "Operators, Tenants, Hub Admins and Hub Users can view asset_maintenance_tier"
+on public.asset_maintenance_tier
 for select
 using (
         public.is_operator()
@@ -47,21 +48,21 @@ using (
         or exists (
             select 1
             from public.tenant_hubs th
-            where th.tenant_id = service_types.tenant_id
+            where th.tenant_id = asset_maintenance_tier.tenant_id
               and public.is_hub_user(th.id)
         )
     );
 
-CREATE policy "Operators and tenants can insert on service_types"
-on public.service_types 
+CREATE policy "Operators and tenants can insert on asset_maintenance_tier"
+on public.asset_maintenance_tier 
 for insert
 with check (
         public.is_operator()
         or public.is_tenant(tenant_id)
     );
 
-CREATE policy "Operators and tenants can update on service_types"
-on public.service_types
+CREATE policy "Operators and tenants can update on asset_maintenance_tier"
+on public.asset_maintenance_tier
 for update
 using (
         public.is_operator()
@@ -71,8 +72,8 @@ using (
         or public.is_tenant(tenant_id)
     );
 
-CREATE policy "Operators and tenants can delete on service_types"
-on public.service_types 
+CREATE policy "Operators and tenants can delete on asset_maintenance_tier"
+on public.asset_maintenance_tier 
 for delete
 using (
     public.is_operator()
@@ -91,7 +92,7 @@ CREATE table public.maintenance_records (
     parts text array,
     created_by uuid not null references public.hub_users (id) on delete cascade,
     metadata jsonb,
-    service_type uuid not null references public.service_types (id) on delete cascade,
+    maintenance_tier uuid not null references public.asset_maintenance_tier (id) on delete cascade,
     created_at timestamptz default now() not null
 );
 
@@ -227,6 +228,6 @@ using (
     or public.is_tenant(tenant_id)
 );
 
-GRANT insert, select, delete, update on public.service_types to authenticated, service_role;
+GRANT insert, select, delete, update on public.asset_maintenance_tier to authenticated, service_role;
 GRANT insert, select, delete, update on public.maintenance_records to authenticated, service_role;
 GRANT insert, select, delete, update on public.parts to authenticated, service_role;

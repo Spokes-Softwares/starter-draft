@@ -43,6 +43,34 @@ export async function signedInClient(email: string) {
   return client;
 }
 
+export async function ensureServiceStatus(
+  tenantId: string,
+  serviceName: string,
+) {
+  const admin = createAdminTestClient();
+  const { data: existing, error: existingError } = await admin
+    .from("asset_service_status")
+    .select("id")
+    .eq("tenant_id", tenantId)
+    .eq("service_name", serviceName)
+    .maybeSingle();
+
+  if (existingError) throw existingError;
+  if (existing) return existing.id;
+
+  const { data, error } = await admin
+    .from("asset_service_status")
+    .insert({
+      tenant_id: tenantId,
+      service_name: serviceName,
+    })
+    .select("id")
+    .single();
+
+  if (error) throw error;
+  return data.id;
+}
+
 export async function insertTestAsset(input: {
   hubId: string;
   tenantId: string;
@@ -62,13 +90,18 @@ export async function insertTestAsset(input: {
 
   if (assetTypeError) throw assetTypeError;
 
+  const serviceStatusId = await ensureServiceStatus(
+    input.tenantId,
+    input.serviceStatus ?? "in service",
+  );
+
   const { data, error } = await admin
     .from("assets")
     .insert({
       hub_id: input.hubId,
       reference_tag: input.referenceTag,
       asset_type: assetType.id,
-      service_status: input.serviceStatus ?? "in service",
+      service_status: serviceStatusId,
       ...(input.createdAt ? { created_at: input.createdAt } : {}),
     })
     .select("id")

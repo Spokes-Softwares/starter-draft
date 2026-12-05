@@ -47,9 +47,9 @@ export type LatestMaintenanceRecord = {
   created_by: string;
   metadata: Json | null;
   parts: string[] | null;
-  service_type: string;
-  service_types: {
-    type_name: string;
+  maintenance_tier: string;
+  asset_maintenance_tier: {
+    maintenance_tier_name: string;
   };
 };
 

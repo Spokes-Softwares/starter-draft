@@ -1,102 +1,40 @@
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-/* This file writes maintenance-seed.sql.
-   Asset ids and hub_users.id are generated when earlier seeds run, so this
-   SQL looks them up instead of hardcoding them. */
+/**
+ * OPTIONAL VOLUME HELPER — not part of the seed path.
+ *
+ * Hand-written supabase/maintenance-seed.sql is what db reset loads.
+ * This file is dormant reference code for later high-volume demos.
+ * It is not wired in package.json or db:reset. Re-add a script only
+ * when you intentionally want volume SQL (prefer a *.volume.sql output
+ * so you do not overwrite the committed minimal seed).
+ *
+ * Assumes assets already exist and hub_users ids match tenant-hub-seed.sql.
+ */
 
-/** Tenants from auth-seed.sql. */
 const TENANTS = [
   "44444444-4444-4444-8444-444444444441",
   "44444444-4444-4444-8444-444444444442",
 ] as const;
 
-const SERVICE_TYPE_NAMES = [
+const MAINTENANCE_TIER_NAMES = [
   "Safety check",
   "Brake service",
-  "Drivetrain service",
-  "Wheel service",
   "Full service",
 ] as const;
 
-/** Stable service_types ids. One set per tenant, in SERVICE_TYPE_NAMES order. */
-const SERVICE_TYPE_IDS = [
+const MAINTENANCE_TIER_IDS = [
   [
     "66666666-6666-4666-8666-666666666611",
     "66666666-6666-4666-8666-666666666612",
     "66666666-6666-4666-8666-666666666613",
-    "66666666-6666-4666-8666-666666666614",
-    "66666666-6666-4666-8666-666666666615",
   ],
   [
     "66666666-6666-4666-8666-666666666621",
     "66666666-6666-4666-8666-666666666622",
     "66666666-6666-4666-8666-666666666623",
-    "66666666-6666-4666-8666-666666666624",
-    "66666666-6666-4666-8666-666666666625",
   ],
-] as const;
-
-/** Hub staff from auth-seed.sql. created_by is hub_users.id, resolved by user_id. */
-const HUB_STAFF = [
-  {
-    hubId: "55555555-5555-4555-8555-555555555551",
-    adminUserId: "33333333-3333-4333-8333-333333333331",
-    memberUserId: "33333333-3333-4333-8333-333333333335",
-  },
-  {
-    hubId: "55555555-5555-4555-8555-555555555552",
-    adminUserId: "33333333-3333-4333-8333-333333333332",
-    memberUserId: "33333333-3333-4333-8333-333333333336",
-  },
-  {
-    hubId: "55555555-5555-4555-8555-555555555553",
-    adminUserId: "33333333-3333-4333-8333-333333333333",
-    memberUserId: "33333333-3333-4333-8333-333333333337",
-  },
-  {
-    hubId: "55555555-5555-4555-8555-555555555554",
-    adminUserId: "33333333-3333-4333-8333-333333333334",
-    memberUserId: "33333333-3333-4333-8333-333333333338",
-  },
-  {
-    hubId: "55555555-5555-4555-8555-555555555555",
-    adminUserId: "33333333-3333-4333-8333-333333333339",
-    memberUserId: "33333333-3333-4333-8333-33333333333d",
-  },
-  {
-    hubId: "55555555-5555-4555-8555-555555555556",
-    adminUserId: "33333333-3333-4333-8333-33333333333a",
-    memberUserId: "33333333-3333-4333-8333-33333333333e",
-  },
-  {
-    hubId: "55555555-5555-4555-8555-555555555557",
-    adminUserId: "33333333-3333-4333-8333-33333333333b",
-    memberUserId: "33333333-3333-4333-8333-33333333333f",
-  },
-  {
-    hubId: "55555555-5555-4555-8555-555555555558",
-    adminUserId: "33333333-3333-4333-8333-33333333333c",
-    memberUserId: "33333333-3333-4333-8333-333333333340",
-  },
-] as const;
-
-const PART_SETS = [
-  ["brake pads", "brake cable"],
-  ["chain", "cassette"],
-  ["inner tube", "tyre"],
-  ["gear cable", "chain"],
-  ["brake pads"],
-  ["spokes", "rim tape"],
-] as const;
-
-const DESCRIPTIONS = [
-  "Routine safety inspection completed.",
-  "Replaced worn brake pads and adjusted cable tension.",
-  "Cleaned and lubricated the drivetrain.",
-  "Replaced the inner tube after a puncture.",
-  "Trued the wheel and replaced a broken spoke.",
-  "Full service: adjusted gears, brakes, and bearings.",
 ] as const;
 
 function sqlString(value: string) {
@@ -107,139 +45,67 @@ function uuid(value: string) {
   return `'${value}'::uuid`;
 }
 
-const serviceTypeRows = TENANTS.flatMap((tenantId, tenantIndex) => {
-  const ids = SERVICE_TYPE_IDS[tenantIndex];
+const maintenanceTierRows = TENANTS.flatMap((tenantId, tenantIndex) => {
+  const ids = MAINTENANCE_TIER_IDS[tenantIndex];
   if (!ids) {
-    throw new Error(`Missing service type ids for tenant index ${tenantIndex}`);
+    throw new Error(`Missing tier ids for tenant index ${tenantIndex}`);
   }
-  return SERVICE_TYPE_NAMES.map((typeName, typeIndex) => {
-    const id = ids[typeIndex];
+  return MAINTENANCE_TIER_NAMES.map((tierName, tierIndex) => {
+    const id = ids[tierIndex];
     if (!id) {
       throw new Error(
-        `Missing service type id for tenant ${tenantIndex}, type ${typeIndex}`,
+        `Missing tier id for tenant ${tenantIndex}, tier ${tierIndex}`,
       );
     }
-    return `(${uuid(id)}, ${sqlString(typeName)}, ${uuid(tenantId)})`;
+    return `(${uuid(id)}, ${sqlString(tierName)}, ${uuid(tenantId)})`;
   });
 });
 
-const hubStaffRows = HUB_STAFF.map(
-  (hub) =>
-    `(${uuid(hub.hubId)}, ${uuid(hub.adminUserId)}, ${uuid(hub.memberUserId)})`,
-);
+const sql = `-- OPTIONAL volume output from generate-maintenance-seed.ts
+-- Not loaded by db reset. Prefer writing to maintenance-seed.volume.sql.
+-- Simple rule: every 4th asset gets one maintenance record.
 
-const partSetRows = PART_SETS.map(
-  (parts, index) =>
-    `(${index}, array[${parts.map(sqlString).join(", ")}]::text[])`,
-);
-
-const descriptionRows = DESCRIPTIONS.map(
-  (description, index) => `(${index}, ${sqlString(description)})`,
-);
-
-const serviceTypeNameCase = SERVICE_TYPE_NAMES.map(
-  (typeName, index) => `        when ${index} then ${sqlString(typeName)}`,
-).join("\n");
-
-const sql = `-- Generated by supabase/seed/generate-maintenance-seed.ts
--- Do not edit by hand. Re-run: pnpm --filter @repo/db seed:maintenance:generate
---
--- One in four assets gets maintenance. Of those, three in five get a single
--- record and two in five get 2-4 records. Extra records on the same asset are
--- at least a week apart, and every timestamp falls in the past 18 months.
-
-insert into public.service_types (id, type_name, tenant_id)
+insert into public.asset_maintenance_tier (id, maintenance_tier_name, tenant_id)
 values
-  ${serviceTypeRows.join(",\n  ")};
+  ${maintenanceTierRows.join(",\n  ")};
 
 with numbered_assets as (
   select
-    a.id,
+    a.id as asset_id,
     a.hub_id,
     th.tenant_id,
     row_number() over (order by a.hub_id, a.reference_tag, a.id) as rn
   from public.assets a
   join public.tenant_hubs th on th.id = a.hub_id
-),
-selected as (
-  select
-    na.id,
-    na.hub_id,
-    na.tenant_id,
-    na.rn,
-    case
-      when (na.rn / 4) % 5 < 3 then 1
-      else 2 + ((na.rn / 4) % 3)
-    end as record_count
-  from numbered_assets na
-  where na.rn % 4 = 0
-),
-expanded as (
-  select
-    s.id as asset_id,
-    s.hub_id,
-    s.tenant_id,
-    s.rn,
-    series.n as record_index
-  from selected s
-  cross join lateral generate_series(1, s.record_count::integer) as series(n)
-),
-hub_staff as (
-  select *
-  from (
-    values
-      ${hubStaffRows.join(",\n      ")}
-  ) as staff(hub_id, admin_user_id, member_user_id)
-),
-part_sets as (
-  select *
-  from (
-    values
-      ${partSetRows.join(",\n      ")}
-  ) as parts(idx, parts)
-),
-descriptions as (
-  select *
-  from (
-    values
-      ${descriptionRows.join(",\n      ")}
-  ) as descriptions(idx, description)
 )
 insert into public.maintenance_records (
   asset_id,
   parts,
   created_by,
   metadata,
-  service_type,
+  maintenance_tier,
   created_at
 )
 select
-  e.asset_id,
-  ps.parts,
+  na.asset_id,
+  array['brake pads', 'brake cable'],
   hu.id,
-  jsonb_build_object('description', d.description),
-  st.id,
-  now()
-    - (((e.rn % 450) + 1) * interval '1 day')
-    - (((e.record_index - 1) * (7 + (e.rn % 21))) * interval '1 day')
-from expanded e
-join hub_staff hs on hs.hub_id = e.hub_id
+  jsonb_build_object('description', 'Volume seed maintenance record.'),
+  amt.id,
+  now() - (((na.rn % 400) + 1) * interval '1 day')
+from numbered_assets na
 join public.hub_users hu
-  on hu.hub_id = e.hub_id
- and hu.user_id = case
-   when (e.rn / 4) % 2 = 0 then hs.admin_user_id
-   else hs.member_user_id
- end
-join part_sets ps on ps.idx = ((e.rn + e.record_index) % ${PART_SETS.length})
-join descriptions d on d.idx = ((e.rn + e.record_index) % ${DESCRIPTIONS.length})
-join public.service_types st
-  on st.tenant_id = e.tenant_id
- and st.type_name = case (e.rn + e.record_index) % ${SERVICE_TYPE_NAMES.length}
-${serviceTypeNameCase}
-      end;
+  on hu.hub_id = na.hub_id
+ and hu.user_role = 'admin'
+join public.asset_maintenance_tier amt
+  on amt.tenant_id = na.tenant_id
+ and amt.maintenance_tier_name = 'Safety check'
+where na.rn % 4 = 0;
 `;
 
-const outputPath = resolve(process.cwd(), "supabase/maintenance-seed.sql");
-
+const outputPath = resolve(
+  process.cwd(),
+  "supabase/maintenance-seed.volume.sql",
+);
 writeFileSync(outputPath, sql, "utf8");
-console.log(`\x1b[33mWrote maintenance seed to ${outputPath}\x1b[0m`);
+console.log(`Wrote volume maintenance seed to ${outputPath}`);
