@@ -18,9 +18,9 @@
     "./shared/page-layouts/*": "./src/shared/page-layouts/*.tsx",
     "./components/data-table/*": "./src/components/data-table/*.tsx",
     "./components/charts/types": "./src/components/charts/types.ts",
-    "./components/charts/*": "./src/components/charts/*.tsx",
-    "./components/charts/donut-chart/*": "./src/components/charts/donut-chart/*.tsx",
     "./components/charts/donut-chart/resolve-donut-chart-data": "./src/components/charts/donut-chart/resolve-donut-chart-data.ts",
+    "./components/charts/donut-chart/*": "./src/components/charts/donut-chart/*.tsx",
+    "./components/charts/*": "./src/components/charts/*.tsx",
     "./shared/animations/*": "./src/shared/animations/*.tsx",
     "./shared/error-alert/*": "./src/shared/error-alert/*.tsx"
   },
