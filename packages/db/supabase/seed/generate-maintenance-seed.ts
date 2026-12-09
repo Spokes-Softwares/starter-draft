@@ -18,13 +18,13 @@ const TENANTS = [
   "44444444-4444-4444-8444-444444444442",
 ] as const;
 
-const MAINTENANCE_TIER_NAMES = [
+const MAINTENANCE_PLAN_NAMES = [
   "Safety check",
   "Brake service",
   "Full service",
 ] as const;
 
-const MAINTENANCE_TIER_IDS = [
+const MAINTENANCE_PLAN_IDS = [
   [
     "66666666-6666-4666-8666-666666666611",
     "66666666-6666-4666-8666-666666666612",
@@ -45,19 +45,19 @@ function uuid(value: string) {
   return `'${value}'::uuid`;
 }
 
-const maintenanceTierRows = TENANTS.flatMap((tenantId, tenantIndex) => {
-  const ids = MAINTENANCE_TIER_IDS[tenantIndex];
+const maintenancePlanRows = TENANTS.flatMap((tenantId, tenantIndex) => {
+  const ids = MAINTENANCE_PLAN_IDS[tenantIndex];
   if (!ids) {
-    throw new Error(`Missing tier ids for tenant index ${tenantIndex}`);
+    throw new Error(`Missing plan ids for tenant index ${tenantIndex}`);
   }
-  return MAINTENANCE_TIER_NAMES.map((tierName, tierIndex) => {
-    const id = ids[tierIndex];
+  return MAINTENANCE_PLAN_NAMES.map((planName, planIndex) => {
+    const id = ids[planIndex];
     if (!id) {
       throw new Error(
-        `Missing tier id for tenant ${tenantIndex}, tier ${tierIndex}`,
+        `Missing plan id for tenant ${tenantIndex}, plan ${planIndex}`,
       );
     }
-    return `(${uuid(id)}, ${sqlString(tierName)}, ${uuid(tenantId)})`;
+    return `(${uuid(id)}, ${sqlString(planName)}, ${uuid(tenantId)})`;
   });
 });
 
@@ -65,9 +65,9 @@ const sql = `-- OPTIONAL volume output from generate-maintenance-seed.ts
 -- Not loaded by db reset. Prefer writing to maintenance-seed.volume.sql.
 -- Simple rule: every 4th asset gets one maintenance record.
 
-insert into public.asset_maintenance_tier (id, maintenance_tier_name, tenant_id)
+insert into public.asset_maintenance_plan (id, maintenance_plan_name, tenant_id)
 values
-  ${maintenanceTierRows.join(",\n  ")};
+  ${maintenancePlanRows.join(",\n  ")};
 
 with numbered_assets as (
   select
@@ -83,7 +83,7 @@ insert into public.maintenance_records (
   parts,
   created_by,
   metadata,
-  maintenance_tier,
+  maintenance_plan,
   created_at
 )
 select
@@ -91,15 +91,15 @@ select
   array['brake pads', 'brake cable'],
   hu.id,
   jsonb_build_object('description', 'Volume seed maintenance record.'),
-  amt.id,
+  amp.id,
   now() - (((na.rn % 400) + 1) * interval '1 day')
 from numbered_assets na
 join public.hub_users hu
   on hu.hub_id = na.hub_id
  and hu.user_role = 'admin'
-join public.asset_maintenance_tier amt
-  on amt.tenant_id = na.tenant_id
- and amt.maintenance_tier_name = 'Safety check'
+join public.asset_maintenance_plan amp
+  on amp.tenant_id = na.tenant_id
+ and amp.maintenance_plan_name = 'Safety check'
 where na.rn % 4 = 0;
 `;
 

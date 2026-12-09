@@ -1,7 +1,4 @@
 import type { Asset } from "@repo/db/queries/get-actions/types";
-import StatTile, {
-  type StatTileProps,
-} from "@repo/ui/components/dashboards/stat-tile";
 import AssetsDataTable from "./list-hub-assets-table/table";
 import { resolveDonutChartData } from "@repo/ui/components/charts/donut-chart/resolve-donut-chart-data";
 import { DonutChartCard } from "@repo/ui/components/charts/donut-chart/donut-chart-card";

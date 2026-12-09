@@ -21,7 +21,8 @@
     "./components/charts/*": "./src/components/charts/*.tsx",
     "./components/charts/donut-chart/*": "./src/components/charts/donut-chart/*.tsx",
     "./components/charts/donut-chart/resolve-donut-chart-data": "./src/components/charts/donut-chart/resolve-donut-chart-data.ts",
-    "./shared/animations/*": "./src/shared/animations/*.tsx"
+    "./shared/animations/*": "./src/shared/animations/*.tsx",
+    "./shared/error-alert/*": "./src/shared/error-alert/*.tsx"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",

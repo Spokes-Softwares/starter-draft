@@ -43,8 +43,8 @@ export const HUB_ONE_MEMBER_HUB_USER_ID =
 export const HUB_ONE_ASSET_ONE_ID = "88888888-8888-4888-8888-888888880101";
 export const HUB_ONE_ASSET_ONE_TAG = "H1-A01";
 
-// Sample maintenance tier (Tenant One Safety check)
-export const TENANT_ONE_SAFETY_CHECK_TIER_ID =
+// Sample maintenance plan (Tenant One Safety check)
+export const TENANT_ONE_SAFETY_CHECK_PLAN_ID =
   "66666666-6666-4666-8666-666666666611";
 
 // Tenant One asset type / service status samples

@@ -1,0 +1,90 @@
+"use client";
+
+import { TenantMaintenanceList } from "@repo/db/queries/get-actions/list-maintenance-plans";
+import { Button } from "@repo/ui/components/shadcn-ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+} from "@repo/ui/components/shadcn-ui/card";
+import { Heading } from "@repo/ui/components/shadcn-ui/heading";
+import { useState } from "react";
+import { maintenancePlanMetadataSchema } from "../forms/create-maintenance-plan-schema";
+import CreateMaintenancePlanDialog from "./create-maintenance-plan-dialog";
+import ManagePlanDropdown from "./manage-maintenance-plans-dropdown";
+
+export default function MaintenancePlanSection({
+  maintenancePlans,
+}: {
+  maintenancePlans: TenantMaintenanceList[];
+}) {
+  const [selectedPlanId, setSelectedPlanId] = useState(maintenancePlans[0]?.id);
+  const [isEditing, setIsEditing] = useState(false);
+
+  const resolvedPlan =
+    maintenancePlans.find((plan) => plan.id === selectedPlanId) ??
+    maintenancePlans[0];
+
+  const planDescription = maintenancePlanMetadataSchema.safeParse(
+    resolvedPlan?.metadata,
+  );
+
+  const descriptionInformation = [
+    { title: "Description", data: planDescription.data?.description },
+    { title: "Parts Needed", data: planDescription.data?.parts || "None" },
+    {
+      title: "Additional Information",
+      data: planDescription.data?.additionalInformation || "None",
+    },
+  ];
+
+  return (
+    <section>
+      <Card>
+        <CardHeader className="flex">
+          <Heading variant="h3">Your plans</Heading>
+          <CreateMaintenancePlanDialog
+            isEditing={isEditing}
+            setIsEditing={setIsEditing}
+            resolvedPlan={resolvedPlan}
+          />
+        </CardHeader>
+        <CardContent className="grid grid-cols-2 gap-4">
+          <div className="flex flex-col gap-4 border rounded-xl p-4  scroll-auto h-150 overflow-auto max-h-[400px]">
+            {maintenancePlans.map((plan) => {
+              const selectedPlanDescription =
+                maintenancePlanMetadataSchema.safeParse(plan.metadata);
+              return (
+                <Button
+                  key={plan.id}
+                  onClick={() => setSelectedPlanId(plan.id)}
+                  className="p-4 flex flex-col items-start h-fit w-full hover:bg-muted-foreground/50 gap-0"
+                >
+                  <p className="font-bold">{plan.maintenance_plan_name} </p>
+                  <p className="font-light">
+                    {selectedPlanDescription.data?.description}
+                  </p>
+                </Button>
+              );
+            })}
+          </div>
+
+          {resolvedPlan && (
+            <div className="flex flex-col gap-2 border rounded-xl p-4 relative">
+              <ManagePlanDropdown
+                planId={resolvedPlan.id}
+                setIsEditing={setIsEditing}
+              />
+              {descriptionInformation.map((item) => (
+                <div className="grid" key={item.title}>
+                  <p className="text-lg">{item.title}</p>
+                  <p className="capitalize">{item.data}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </section>
+  );
+}
