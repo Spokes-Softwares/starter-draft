@@ -11,6 +11,7 @@ export async function updateStatusTypeAction(
   const metadata = {
     description: values.metadata.description,
     additionalInformation: values.metadata.additionalInformation,
+    colour: values.metadata.colour,
   };
 
   const { data: status, error: statusTableError } = await client

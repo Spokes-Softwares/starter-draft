@@ -12,6 +12,7 @@ import {
 } from "@repo/ui/components/shadcn-ui/field";
 import { Input } from "@repo/ui/components/shadcn-ui/input";
 import { Textarea } from "@repo/ui/components/shadcn-ui/textarea";
+import { cn } from "@repo/ui/lib/utils";
 import ErrorHandling from "@repo/ui/shared/error-alert/alert-error";
 import { PlusIcon } from "lucide-react";
 import { Dispatch, SetStateAction, useState } from "react";
@@ -19,6 +20,8 @@ import { useForm } from "react-hook-form";
 import {
   newStatusTypeFormSchema,
   NewStatusTypeFormSchema,
+  STATUS_COLOURS,
+  statusColourKeys,
   statusTypeMetadataSchema,
 } from "./create-status-type-schema";
 
@@ -44,6 +47,8 @@ export default function CreateStatusTypeForm({
     register,
     handleSubmit,
     reset,
+    watch,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<NewStatusTypeFormSchema>({
     resolver: zodResolver(newStatusTypeFormSchema),
@@ -54,9 +59,12 @@ export default function CreateStatusTypeForm({
         additionalInformation: isEditing
           ? statusMetadata.data?.additionalInformation
           : "",
+        colour: isEditing ? (statusMetadata.data?.colour ?? "slate") : "slate",
       },
     },
   });
+
+  const selectedColour = watch("metadata.colour") ?? "slate";
 
   async function handleSubmitStatus(
     values: NewStatusTypeFormSchema,
@@ -128,6 +136,34 @@ export default function CreateStatusTypeForm({
             placeholder="Optional"
           />
           <FieldError errors={[errors.metadata?.additionalInformation]} />
+        </Field>
+        <Field>
+          <FieldLabel>Colour:</FieldLabel>
+          <div className="flex flex-wrap gap-2">
+            {statusColourKeys.map((key) => {
+              const value = STATUS_COLOURS[key];
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  title={value.label}
+                  aria-label={value.label}
+                  aria-pressed={selectedColour === key}
+                  onClick={() =>
+                    setValue("metadata.colour", key, { shouldDirty: true })
+                  }
+                  className={cn(
+                    "size-7 rounded-full transition-transform cursor-pointer",
+                    value.dot,
+                    selectedColour === key
+                      ? "ring-2 ring-offset-2 ring-foreground scale-110"
+                      : "opacity-80 hover:opacity-100",
+                  )}
+                />
+              );
+            })}
+          </div>
+          <FieldError errors={[errors.metadata?.colour]} />
         </Field>
       </FieldGroup>
       {error && (

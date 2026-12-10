@@ -1,6 +1,7 @@
 "use client";
 
 import { AssetServiceStatusList } from "@repo/db/queries/get-actions/types";
+import { Badge } from "@repo/ui/components/shadcn-ui/badge";
 import { Button } from "@repo/ui/components/shadcn-ui/button";
 import {
   Card,
@@ -9,9 +10,13 @@ import {
   CardHeader,
 } from "@repo/ui/components/shadcn-ui/card";
 import { Heading } from "@repo/ui/components/shadcn-ui/heading";
+import { cn } from "@repo/ui/lib/utils";
 import { EllipsisVertical } from "lucide-react";
 import { useState } from "react";
-import { statusTypeMetadataSchema } from "../forms/create-status-type-schema";
+import {
+  STATUS_COLOURS,
+  statusTypeMetadataSchema,
+} from "../forms/create-status-type-schema";
 import CreateStatusTypeDialog from "./create-status-type-dialog";
 import ManageStatusTypeDropdown from "./manage-status-type-dropdown";
 import AnimationFadeIn from "@repo/ui/shared/animations/fadein-animation";
@@ -31,6 +36,8 @@ export default function StatusTypesSection({
   const statusMetadata = statusTypeMetadataSchema.safeParse(
     resolvedStatus?.metadata,
   );
+  const resolvedColour =
+    STATUS_COLOURS[statusMetadata.data?.colour ?? "slate"];
 
   const detailInformation = [
     {
@@ -70,15 +77,25 @@ export default function StatusTypesSection({
               const parsedMetadata = statusTypeMetadataSchema.safeParse(
                 status.metadata,
               );
+              const colour =
+                STATUS_COLOURS[parsedMetadata.data?.colour ?? "slate"];
               return (
                 <AnimationFadeIn key={status.id} delay={100 + index * 100}>
                   <Button
                     onClick={() => setSelectedStatusId(status.id)}
                     className="p-4 flex flex-col items-start h-fit w-full dark:hover:bg-muted-foreground/20 gap-0"
                   >
-                    <p className="font-bold capitalize">
-                      {status.service_name}
-                    </p>
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={cn(
+                          "size-2.5 rounded-full shrink-0",
+                          colour.dot,
+                        )}
+                      />
+                      <p className="font-bold capitalize">
+                        {status.service_name}
+                      </p>
+                    </div>
                     <p className="font-light">
                       {parsedMetadata.data?.description}
                     </p>
@@ -94,6 +111,15 @@ export default function StatusTypesSection({
                 statusId={resolvedStatus.id}
                 setIsEditing={setIsEditing}
               />
+                <Badge
+                  variant="outline"
+                  className={cn("gap-1.5 capitalize", resolvedColour.badge)}
+                >
+                  <span
+                    className={cn("size-2 rounded-full", resolvedColour.dot)}
+                  />
+                  {resolvedStatus.service_name}
+                </Badge>
               {detailInformation.map((item) => (
                 <div className="grid" key={item.title}>
                   <p className="text-lg underline">{item.title}</p>

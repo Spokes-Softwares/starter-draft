@@ -23,6 +23,7 @@ export type NewStatusTypeFormValues = {
   metadata: {
     description: string;
     additionalInformation?: string | undefined;
+    colour?: string | undefined;
   };
 };
 

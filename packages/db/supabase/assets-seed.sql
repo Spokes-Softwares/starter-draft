@@ -18,49 +18,49 @@ values
     'bbbbbbb1-bbbb-4bbb-8bbb-bbbbbbbbbb01'::uuid,
     '44444444-4444-4444-8444-444444444441'::uuid,
     'in service',
-    '{"description":"Asset is active, roadworthy, and available for use.","additionalInformation":"Must have passed its most recent scheduled safety check."}'::jsonb
+    '{"description":"Asset is active, roadworthy, and available for use.","additionalInformation":"Must have passed its most recent scheduled safety check.","colour":"green"}'::jsonb
   ),
   (
     'bbbbbbb1-bbbb-4bbb-8bbb-bbbbbbbbbb02'::uuid,
     '44444444-4444-4444-8444-444444444441'::uuid,
     'out of service',
-    '{"description":"Asset is temporarily removed from the fleet and cannot be used.","additionalInformation":"Tag the asset in the workshop until a mechanic clears it for return to service."}'::jsonb
+    '{"description":"Asset is temporarily removed from the fleet and cannot be used.","additionalInformation":"Tag the asset in the workshop until a mechanic clears it for return to service.","colour":"red"}'::jsonb
   ),
   (
     'bbbbbbb1-bbbb-4bbb-8bbb-bbbbbbbbbb03'::uuid,
     '44444444-4444-4444-8444-444444444441'::uuid,
     'awaiting parts',
-    '{"description":"Asset is sidelined pending delivery of replacement components.","additionalInformation":"Add which parts are needed and roughly how long arrival of parts will take"}'::jsonb
+    '{"description":"Asset is sidelined pending delivery of replacement components.","additionalInformation":"Add which parts are needed and roughly how long arrival of parts will take","colour":"amber"}'::jsonb
   ),
   (
     'bbbbbbb1-bbbb-4bbb-8bbb-bbbbbbbbbb04'::uuid,
     '44444444-4444-4444-8444-444444444441'::uuid,
     'monitor',
-    '{"description":"Asset remains usable but has a minor issue that should be checked regularly.","additionalInformation":"Inspect at the next routine check or escalate to out of service if wear worsens."}'::jsonb
+    '{"description":"Asset remains usable but has a minor issue that should be checked regularly.","additionalInformation":"Inspect at the next routine check or escalate to out of service if wear worsens.","colour":"blue"}'::jsonb
   ),
   (
     'bbbbbbb2-bbbb-4bbb-8bbb-bbbbbbbbbb01'::uuid,
     '44444444-4444-4444-8444-444444444442'::uuid,
     'in service',
-    '{"description":"Asset is operational and ready for deployment.","additionalInformation":"Cleared for daily hub operations and rider assignment."}'::jsonb
+    '{"description":"Asset is operational and ready for deployment.","additionalInformation":"Cleared for daily hub operations and rider assignment.","colour":"teal"}'::jsonb
   ),
   (
     'bbbbbbb2-bbbb-4bbb-8bbb-bbbbbbbbbb02'::uuid,
     '44444444-4444-4444-8444-444444444442'::uuid,
     'out of service',
-    '{"description":"Asset is offline due to a fault or safety concern.","additionalInformation":"Keep isolated from active fleet stock until repaired and signed off."}'::jsonb
+    '{"description":"Asset is offline due to a fault or safety concern.","additionalInformation":"Keep isolated from active fleet stock until repaired and signed off.","colour":"orange"}'::jsonb
   ),
   (
     'bbbbbbb2-bbbb-4bbb-8bbb-bbbbbbbbbb03'::uuid,
     '44444444-4444-4444-8444-444444444442'::uuid,
     'awaiting parts',
-    '{"description":"Asset repair is on hold while replacement parts are on order.","additionalInformation":"Update status once parts arrive and workshop time is scheduled."}'::jsonb
+    '{"description":"Asset repair is on hold while replacement parts are on order.","additionalInformation":"Update status once parts arrive and workshop time is scheduled.","colour":"purple"}'::jsonb
   ),
   (
     'bbbbbbb2-bbbb-4bbb-8bbb-bbbbbbbbbb04'::uuid,
     '44444444-4444-4444-8444-444444444442'::uuid,
     'monitor',
-    '{"description":"Asset is in use with a known minor issue being tracked.","additionalInformation":"Review during weekly hub inspections."}'::jsonb
+    '{"description":"Asset is in use with a known minor issue being tracked.","additionalInformation":"Review during weekly hub inspections.","colour":"slate"}'::jsonb
   );
 
 insert into public.assets (id, hub_id, reference_tag, asset_type, service_status, created_at)
