@@ -10,6 +10,9 @@ export async function newMaintenancePlanAction(
   const metadata = {
     description: values.metadata?.description,
     parts: values.metadata?.parts,
+    timeToComplete: values.metadata?.timeToComplete,
+    estimatedCost: values.metadata?.estimatedCost,
+    rrp: values.metadata?.rrp,
     additionalInformation: values.metadata?.additionalInformation,
   };
 

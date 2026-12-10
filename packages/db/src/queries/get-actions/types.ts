@@ -64,3 +64,8 @@ export type AssetDetails = {
   };
   latest_maintenance_record: LatestMaintenanceRecord | null;
 };
+export type AssetServiceStatus = {
+  id: string;
+};
+
+export type AssetServiceStatusList = Tables<"asset_service_status">;
