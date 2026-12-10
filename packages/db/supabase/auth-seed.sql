@@ -13,7 +13,7 @@
 -- Profiles are created automatically by public.handle_new_user()
 -- (trigger on_auth_user_created) when rows are inserted into auth.users.
 
-create extension if not exists pgcrypto;
+set search_path = public, extensions;
 
 INSERT INTO auth.users (
   instance_id,
