@@ -8,22 +8,15 @@ import {
 } from "@repo/ui/components/shadcn-ui/card";
 import { Heading } from "@repo/ui/components/shadcn-ui/heading";
 import { Input } from "@repo/ui/components/shadcn-ui/input";
-import { ShieldCheckIcon } from "lucide-react";
+import { InfoIcon, ShieldCheckIcon } from "lucide-react";
 import { CurrentUserProfile } from "@repo/db/queries/user/get-current-user-profile";
-import { Label } from "@repo/ui/components/shadcn-ui/label";
-import { useForm, UseFormRegister } from "react-hook-form";
+import { FieldErrors, useForm, UseFormRegister } from "react-hook-form";
 import { Button } from "@repo/ui/components/shadcn-ui/button";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { userProfileSchema } from "./user-profile-schema";
-
-type UserProfileFormValues = {
-  firstName: string;
-  lastName: string;
-  resetPasswordFormSchema: {
-    password: string;
-    confirm: string;
-  };
-};
+import { userProfileSchema, UserProfileValues } from "./user-profile-schema";
+import { Field, FieldLabel } from "@repo/ui/components/shadcn-ui/field";
+import { Alert, AlertTitle } from "@repo/ui/components/shadcn-ui/alert";
+import handleUserProfileForm from "@/actions/handle-user-profile-form";
 
 export default function UserProfileForm({
   user,
@@ -35,37 +28,36 @@ export default function UserProfileForm({
     handleSubmit,
     formState: { isDirty, errors },
     reset,
-  } = useForm<UserProfileFormValues>({
+  } = useForm<UserProfileValues>({
     resolver: zodResolver(userProfileSchema),
     defaultValues: {
       firstName: user.firstName,
       lastName: user.lastName,
-      resetPasswordFormSchema: {
-        password: "",
-        confirm: "",
-      },
+      password: "",
+      confirmPassword: "",
     },
   });
 
-  async function handleUserProfileForm(values: UserProfileFormValues) {
-    console.log(values, "<<< values");
+  async function handleUserProfileSubmission(values: UserProfileValues) {
+
+    const result = await handleUserProfileForm(values);
+
+    console.log(result, '<<< result')
 
     reset({
       ...values,
-      resetPasswordFormSchema: {
-        password: "",
-        confirm: "",
-      },
+      password: "",
+      confirmPassword: "",
     });
   }
 
   return (
     <form
       className="grid gap-10"
-      onSubmit={handleSubmit(handleUserProfileForm)}
+      onSubmit={handleSubmit(handleUserProfileSubmission)}
     >
-      <PersonalInformation register={register} />
-      <ChangePassword register={register} />
+      <PersonalInformation register={register} errors={errors} />
+      <ChangePassword register={register} errors={errors} />
       <div className="flex gap-2 justify-end">
         <Button
           variant="outline"
@@ -83,21 +75,12 @@ export default function UserProfileForm({
   );
 }
 
-/* 
-
-STEP 1: Use <form> in UserProfileForm and wrap it around the other two components
-- It will know the values of all four fields at once
-- It can tell whether anything has changed
-
-STEP 2: Build useForm in UserProfileForm
-- Build UserProfileSchemaValues
-
-*/
-
 const PersonalInformation = ({
   register,
+  errors,
 }: {
-  register: UseFormRegister<UserProfileFormValues>;
+  register: UseFormRegister<UserProfileValues>;
+  errors: FieldErrors<UserProfileValues>;
 }) => {
   return (
     <Card>
@@ -107,30 +90,43 @@ const PersonalInformation = ({
           Update your first and last name you use to sign in.
         </CardDescription>
       </CardHeader>
-      <CardContent>
-        {/* Replace the div, labels with the 'Field" equivalent. This allows
-        progressive error handling.  */}
-        <div className="flex flex-row gap-6">
-          <div className="flex flex-col w-full gap-2">
-            <Label htmlFor="first-name">First name</Label>
-            <Input
-              id="first-name"
-              type="text"
-              {...register("firstName")}
-              required
-            />
-          </div>
-          <div className="flex flex-col w-full gap-2">
-            {/* And here */}
-            <Label htmlFor="last-name">Last name</Label>
-            <Input
-              id="last-name"
-              type="text"
-              {...register("lastName")}
-              required
-            />
-          </div>
-        </div>
+      <CardContent className="grid grid-cols-2 gap-6">
+        <Field data-invalid={!!errors.firstName}>
+          <FieldLabel htmlFor="first-name">First name</FieldLabel>
+          <Input
+            id="first-name"
+            type="text"
+            {...register("firstName")}
+            aria-invalid={!!errors.firstName}
+          />
+          {errors.firstName && (
+            <Alert
+              variant="destructive"
+              className="bg-destructive/10 border-destructive/20"
+            >
+              <InfoIcon />
+              <AlertTitle>{errors.firstName.message}</AlertTitle>
+            </Alert>
+          )}
+        </Field>
+        <Field data-invalid={!!errors.lastName}>
+          <FieldLabel htmlFor="last-name">Last name</FieldLabel>
+          <Input
+            id="last-name"
+            type="text"
+            {...register("lastName")}
+            aria-invalid={!!errors.lastName}
+          />
+          {errors.lastName && (
+            <Alert
+              variant="destructive"
+              className="bg-destructive/10 border-destructive/20"
+            >
+              <InfoIcon />
+              <AlertTitle>{errors.lastName.message}</AlertTitle>
+            </Alert>
+          )}
+        </Field>
       </CardContent>
     </Card>
   );
@@ -138,8 +134,10 @@ const PersonalInformation = ({
 
 const ChangePassword = ({
   register,
+  errors,
 }: {
-  register: UseFormRegister<UserProfileFormValues>;
+  register: UseFormRegister<UserProfileValues>;
+  errors: FieldErrors<UserProfileValues>;
 }) => {
   return (
     <Card>
@@ -151,24 +149,52 @@ const ChangePassword = ({
       </CardHeader>
       <CardContent>
         <div className="flex gap-6">
-          <div className="flex flex-col w-full gap-2">
-            <Label htmlFor="new-password">New password</Label>
+          <Field
+            className="flex flex-col w-full gap-2"
+            data-invalid={!!errors.password}
+          >
+            <FieldLabel htmlFor="new-password">New password</FieldLabel>
             <Input
               id="new-password"
               type="password"
               placeholder="New password"
-              {...register("resetPasswordFormSchema.password")}
+              aria-invalid={!!errors.password}
+              {...register("password")}
             />
-          </div>
-          <div className="flex flex-col w-full gap-2">
-            <Label htmlFor="confirm-password">Confirm new password</Label>
+            {errors.password && (
+              <Alert
+                variant="destructive"
+                className="bg-destructive/10 border-destructive/20"
+              >
+                <InfoIcon />
+                <AlertTitle>{errors.password.message}</AlertTitle>
+              </Alert>
+            )}
+          </Field>
+          <Field
+            className="flex flex-col w-full gap-2"
+            data-invalid={!!errors.confirmPassword}
+          >
+            <FieldLabel htmlFor="confirm-password">
+              Confirm new password
+            </FieldLabel>
             <Input
               id="confirm-password"
               type="password"
               placeholder="Confirm new password"
-              {...register("resetPasswordFormSchema.confirm")}
+              aria-invalid={!!errors.confirmPassword}
+              {...register("confirmPassword")}
             />
-          </div>
+            {errors.confirmPassword && (
+              <Alert
+                variant="destructive"
+                className="bg-destructive/10 border-destructive/20"
+              >
+                <InfoIcon />
+                <AlertTitle>{errors.confirmPassword.message}</AlertTitle>
+              </Alert>
+            )}
+          </Field>
         </div>
         <CardDescription className="my-5">
           Use at least 12 characters, including a number and a symbol.

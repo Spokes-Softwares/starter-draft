@@ -3,7 +3,7 @@
 import {
   loginFormSchema,
   LoginFormValues,
-} from "@/components/forms/schemas/auth-schemas";
+} from "@repo/validation/schemas";
 import {
   accountDestinations,
   originFromHeaders,

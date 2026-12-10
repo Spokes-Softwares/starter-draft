@@ -1,15 +1,12 @@
 "use server";
 
 import {
-  emailFormSchema,
-  EmailFormValues,
-} from "@/components/forms/schemas/auth-schemas";
-import {
   configuredAuthOrigin,
   originFromHeaders,
 } from "@repo/db/resolve-account";
 import { createSupabaseServerClient } from "@repo/db/server";
 import { headers } from "next/headers";
+import { emailFormSchema, EmailFormValues } from "@repo/validation/schemas";
 
 export async function forgotPasswordAction(data: EmailFormValues) {
   const parsed = emailFormSchema.safeParse(data);

@@ -15,7 +15,7 @@ export type CurrentUserProfile = {
   avatarUrl?: string;
   phone?: string;
   displayName?: string;
-  tenantId: string | null;
+  userId: string;
 };
 
 export default async function getCurrentUserProfile(
@@ -33,11 +33,11 @@ export default async function getCurrentUserProfile(
     redirect(authUrl);
   }
 
-  const { data: tenantDetails } = await client
-    .from("tenant_users")
-    .select("tenant_id")
-    .eq("user_id", user.id)
-    .maybeSingle()
+  const { data: userDetails } = await client
+    .from("profiles")
+    .select("id")
+    .eq("id", user.id)
+    .single()
     .throwOnError();
 
   return {
@@ -47,6 +47,6 @@ export default async function getCurrentUserProfile(
     avatarUrl: user.user_metadata?.avatar_url,
     phone: user.phone ?? "",
     displayName: user.user_metadata.displayName ?? "",
-    tenantId: tenantDetails?.tenant_id ?? null,
+    userId: userDetails?.id,
   };
 }
