@@ -81,15 +81,14 @@ const assetTypeRows = tenantIds.flatMap((tenantId) =>
 );
 
 const statusRows = tenantIds.flatMap((tenantId) =>
-  SERVICE_STATUSES.map(
-    (status) => `(${uuid(tenantId)}, ${sqlString(status)})`,
-  ),
+  SERVICE_STATUSES.map((status) => `(${uuid(tenantId)}, ${sqlString(status)})`),
 );
 
 const assetValueRows = HUBS.flatMap((hub) =>
   Array.from({ length: hub.assetCount }, (_, index) => {
     const assetType = ASSET_TYPES[index % ASSET_TYPES.length] ?? ASSET_TYPES[0];
-    const status = SERVICE_STATUSES[index % SERVICE_STATUSES.length] ?? SERVICE_STATUSES[0];
+    const status =
+      SERVICE_STATUSES[index % SERVICE_STATUSES.length] ?? SERVICE_STATUSES[0];
     const tag = `VOL-H${hub.id.slice(-1)}-${String(index + 1).padStart(4, "0")}`;
     return `(${sqlString(tag)}, ${sqlString(assetType)}, ${sqlString(status)}, ${uuid(hub.id)}, ${uuid(hub.tenantId)}, ${index})`;
   }),
