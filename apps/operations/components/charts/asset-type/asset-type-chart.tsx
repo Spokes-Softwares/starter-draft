@@ -1,5 +1,5 @@
-import { resolveDonutChartData } from "@repo/ui/components/charts/donut-chart/resolve-donut-chart-data";
 import { DonutChartCard } from "@repo/ui/components/charts/donut-chart/donut-chart-card";
+import { resolveDonutChartData } from "@repo/ui/components/charts/donut-chart/resolve-donut-chart-data";
 
 export type AssetTypeChartProps = {
   title: string;
