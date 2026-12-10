@@ -32,7 +32,6 @@ export default function CreateMaintenancePlanDialog({
         }
       }}
     >
-      {" "}
       <DialogTrigger
         render={
           <Button className="ml-auto" onClick={() => setIsOpen(true)}>

@@ -10,12 +10,12 @@ export default function TenantHubsDataTable({ data }: { data: tenantHub[] }) {
     placeholder: "Filter Hubs...",
   };
   return (
-      <DataTable
-        data={data}
-        columns={columns}
-        filter={tableFilter}
-        getRowHref={(row) => `/hubs/${row.id}`}
-        getRowAriaLabel={(row) => `View ${row.display_name}`}
-      />
+    <DataTable
+      data={data}
+      columns={columns}
+      filter={tableFilter}
+      getRowHref={(row) => `/hubs/${row.id}`}
+      getRowAriaLabel={(row) => `View ${row.display_name}`}
+    />
   );
 }

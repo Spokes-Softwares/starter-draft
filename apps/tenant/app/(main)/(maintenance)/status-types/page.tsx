@@ -1,18 +1,42 @@
+import StatusTypesSection from "@/components/status-types/status-types-section";
+import signOutAction from "@repo/db/actions/sign-out-action";
+import { fetchAssetServiceStatusList } from "@repo/db/queries/get-actions/get-asset-service-status-by-tenantId";
+import { AssetServiceStatusList } from "@repo/db/queries/get-actions/types";
+import getCurrentUserProfile from "@repo/db/queries/user/get-current-user-profile";
+import { createSupabaseServerClient } from "@repo/db/server";
 import PageHeader from "@repo/ui/shared/page-layouts/pageHeader";
 import PageShell from "@repo/ui/shared/page-layouts/pageShell";
 
-function AssetStatusContent() {
-  return <div>maintenance overview section here</div>;
+function AssetStatusContent({
+  statusTypes,
+}: {
+  statusTypes: AssetServiceStatusList[];
+}) {
+  return <StatusTypesSection statusTypes={statusTypes} />;
 }
 
-export default function AssetStatusPage() {
+export default async function AssetStatusPage() {
+  const client = await createSupabaseServerClient();
+  const user = await getCurrentUserProfile(client);
+  const { tenantId } = user;
+
+  if (tenantId === null) {
+    await signOutAction();
+    return;
+  }
+
+  const assetServiceStatus = await fetchAssetServiceStatusList(
+    client,
+    tenantId,
+  );
+
   return (
     <PageShell>
       <PageHeader
         title="Asset Status Management"
         description="Manage what status your assets are allowed to have. Some examples could be: Out of Service, Awaiting Parts and In Service."
       />
-      <AssetStatusContent />
+      <AssetStatusContent statusTypes={assetServiceStatus} />
     </PageShell>
   );
 }
