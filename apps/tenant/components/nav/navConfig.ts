@@ -33,6 +33,10 @@ export const tenantSidebarMenuItems: {
             label: "All Assets",
             href: "/assets",
           },
+              {
+            label: "Onboard Assets",
+            href: "/onboard-assets",
+          },
           {
             label: "Service Types",
             href: "/assets/service-types",
