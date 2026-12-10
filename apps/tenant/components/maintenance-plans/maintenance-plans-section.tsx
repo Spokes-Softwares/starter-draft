@@ -5,6 +5,7 @@ import { Button } from "@repo/ui/components/shadcn-ui/button";
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
 } from "@repo/ui/components/shadcn-ui/card";
 import { Heading } from "@repo/ui/components/shadcn-ui/heading";
@@ -12,6 +13,7 @@ import { useState } from "react";
 import { maintenancePlanMetadataSchema } from "../forms/create-maintenance-plan-schema";
 import CreateMaintenancePlanDialog from "./create-maintenance-plan-dialog";
 import ManagePlanDropdown from "./manage-maintenance-plans-dropdown";
+import { EllipsisVertical } from "lucide-react";
 
 export default function MaintenancePlanSection({
   maintenancePlans,
@@ -42,7 +44,17 @@ export default function MaintenancePlanSection({
     <section>
       <Card>
         <CardHeader className="flex">
-          <Heading variant="h3">Your plans</Heading>
+          <div>
+            <Heading variant="h3">Your plans</Heading>
+            <CardDescription className="flex items-center">
+              Click on your below plan to check out the details. To edit the
+              plan, click the
+              <span>
+                <EllipsisVertical size={14} className="text-black" />
+              </span>
+              icon.
+            </CardDescription>
+          </div>
           <CreateMaintenancePlanDialog
             isEditing={isEditing}
             setIsEditing={setIsEditing}
