@@ -58,7 +58,7 @@ export default function MaintenancePlanSection({
                 <Button
                   key={plan.id}
                   onClick={() => setSelectedPlanId(plan.id)}
-                  className="p-4 flex flex-col items-start h-fit w-full hover:bg-muted-foreground/50 gap-0"
+                  className="p-4 flex flex-col items-start h-fit w-full dark:hover:bg-muted-foreground/20 gap-0"
                 >
                   <p className="font-bold">{plan.maintenance_plan_name} </p>
                   <p className="font-light">
