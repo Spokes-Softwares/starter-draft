@@ -10,8 +10,51 @@ create table public.asset_service_status (
   unique (tenant_id, service_name)
 );
 
--- RLS still TODO; select grant so joins from assets queries work.
-grant select on public.asset_service_status to authenticated, service_role;
+alter table public.asset_service_status enable row level security;
+
+create policy "Operators, tenants and hubs can view asset service statuses"
+on public.asset_service_status
+for select
+using (
+  public.is_operator()
+  or public.is_tenant(tenant_id)
+  or exists (
+    select 1
+    from public.tenant_hubs th
+    where th.tenant_id = asset_service_status.tenant_id
+      and public.is_hub_user(th.id)
+  )
+);
+
+create policy "Operators and tenants can insert asset service statuses"
+on public.asset_service_status
+for insert
+with check (
+  public.is_operator()
+  or public.is_tenant(tenant_id)
+);
+
+create policy "Operators and tenants can update asset service statuses"
+on public.asset_service_status
+for update
+using (
+  public.is_operator()
+  or public.is_tenant(tenant_id)
+)
+with check (
+  public.is_operator()
+  or public.is_tenant(tenant_id)
+);
+
+create policy "Operators and tenants can delete asset service statuses"
+on public.asset_service_status
+for delete
+using (
+  public.is_operator()
+  or public.is_tenant(tenant_id)
+);
+
+grant select, insert, update, delete on public.asset_service_status to authenticated, service_role;
 
 -- Seed statuses from existing asset text values (per tenant).
 insert into public.asset_service_status (tenant_id, service_name)

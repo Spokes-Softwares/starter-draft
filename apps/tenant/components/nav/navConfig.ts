@@ -39,6 +39,20 @@ export const tenantSidebarMenuItems: {
           },
         ],
       },
+      {
+        icon: Bot,
+        label: "Maintenance",
+        dropDownItems: [
+          {
+            label: "Maintenance Plans",
+            href: "/maintenance-plans",
+          },
+          {
+            label: "Asset Status Types",
+            href: "/status-types",
+          },
+        ],
+      },
     ],
   },
   {

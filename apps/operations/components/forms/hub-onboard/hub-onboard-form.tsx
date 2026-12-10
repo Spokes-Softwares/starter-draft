@@ -46,7 +46,6 @@ export default function HubOnboardForm({ tenantId }: { tenantId: string }) {
       ...emptyHubFields,
     },
   });
-
   async function handleHubOnboarding(values: HubOnboardValues) {
     setError(null);
     setSuccess(false);
@@ -55,12 +54,14 @@ export default function HubOnboardForm({ tenantId }: { tenantId: string }) {
     const result = await handleHubOnboard(values);
 
     if (result.error) {
-      setError(result.error);
+      setError(
+        typeof result.error === "string" ? result.error : result.error.message,
+      );
       return;
     }
 
     setSuccess(true);
-    setCreatedHub(result.data!.hub);
+    setCreatedHub(result.data!.data ?? "");
     reset({
       tenantId,
       ...emptyHubFields,

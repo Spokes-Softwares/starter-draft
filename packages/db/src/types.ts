@@ -34,45 +34,45 @@ export type Database = {
   };
   public: {
     Tables: {
-      asset_maintenance_tier: {
+      asset_maintenance_plan: {
         Row: {
           created_at: string;
           id: string;
-          maintenance_tier_name: string;
+          maintenance_plan_name: string;
           metadata: Json | null;
           tenant_id: string;
         };
         Insert: {
           created_at?: string;
           id?: string;
-          maintenance_tier_name: string;
+          maintenance_plan_name: string;
           metadata?: Json | null;
           tenant_id: string;
         };
         Update: {
           created_at?: string;
           id?: string;
-          maintenance_tier_name?: string;
+          maintenance_plan_name?: string;
           metadata?: Json | null;
           tenant_id?: string;
         };
         Relationships: [
           {
-            foreignKeyName: "asset_maintenance_tier_tenant_id_fkey";
+            foreignKeyName: "asset_maintenance_plan_tenant_id_fkey";
             columns: ["tenant_id"];
             isOneToOne: false;
             referencedRelation: "tenant_asset_service_counts";
             referencedColumns: ["tenant_id"];
           },
           {
-            foreignKeyName: "asset_maintenance_tier_tenant_id_fkey";
+            foreignKeyName: "asset_maintenance_plan_tenant_id_fkey";
             columns: ["tenant_id"];
             isOneToOne: false;
             referencedRelation: "tenant_asset_types";
             referencedColumns: ["tenant_id"];
           },
           {
-            foreignKeyName: "asset_maintenance_tier_tenant_id_fkey";
+            foreignKeyName: "asset_maintenance_plan_tenant_id_fkey";
             columns: ["tenant_id"];
             isOneToOne: false;
             referencedRelation: "tenants";
@@ -299,7 +299,7 @@ export type Database = {
           created_at: string;
           created_by: string;
           id: string;
-          maintenance_tier: string;
+          maintenance_plan: string;
           metadata: Json | null;
           parts: string[] | null;
         };
@@ -308,7 +308,7 @@ export type Database = {
           created_at?: string;
           created_by: string;
           id?: string;
-          maintenance_tier: string;
+          maintenance_plan: string;
           metadata?: Json | null;
           parts?: string[] | null;
         };
@@ -317,7 +317,7 @@ export type Database = {
           created_at?: string;
           created_by?: string;
           id?: string;
-          maintenance_tier?: string;
+          maintenance_plan?: string;
           metadata?: Json | null;
           parts?: string[] | null;
         };
@@ -337,10 +337,10 @@ export type Database = {
             referencedColumns: ["id"];
           },
           {
-            foreignKeyName: "maintenance_records_maintenance_tier_fkey";
-            columns: ["maintenance_tier"];
+            foreignKeyName: "maintenance_records_maintenance_plan_fkey";
+            columns: ["maintenance_plan"];
             isOneToOne: false;
-            referencedRelation: "asset_maintenance_tier";
+            referencedRelation: "asset_maintenance_plan";
             referencedColumns: ["id"];
           },
         ];
