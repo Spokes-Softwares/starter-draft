@@ -34,7 +34,9 @@ export default async function AssetStatusPage() {
     <PageShell>
       <PageHeader
         title="Asset Status Management"
-        description="Manage what status your assets are allowed to have. Some examples could be: Out of Service, Awaiting Parts and In Service."
+        description="The status' of your assets is the main indicator on how the hubs are performing.
+        If there are a lot of assets which are out of service or awaiting parts there may be something larger going on that may need investigating.
+        Manage what status your assets are allowed to have. Some examples could be: Out of Service, Awaiting Parts and In Service."
       />
       <AssetStatusContent statusTypes={assetServiceStatus} />
     </PageShell>
