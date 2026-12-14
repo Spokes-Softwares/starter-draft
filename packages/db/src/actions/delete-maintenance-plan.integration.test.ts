@@ -16,10 +16,7 @@ const createdPlanIds: string[] = [];
 afterEach(async () => {
   if (createdPlanIds.length === 0) return;
   const admin = createAdminTestClient();
-  await admin
-    .from("asset_maintenance_plan")
-    .delete()
-    .in("id", createdPlanIds);
+  await admin.from("asset_maintenance_plan").delete().in("id", createdPlanIds);
   createdPlanIds.length = 0;
 });
 

@@ -38,6 +38,6 @@ export async function updateStatusTypeAction(
   }
 
   return {
-    data: { success: true, data: status.service_name },
+    data: { success: true, returnData: status.service_name },
   };
 }

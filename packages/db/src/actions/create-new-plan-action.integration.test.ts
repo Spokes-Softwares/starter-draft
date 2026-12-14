@@ -42,7 +42,7 @@ describe("newMaintenancePlanAction", () => {
     );
 
     expect(result.error).toBeUndefined();
-    expect(result.data).toEqual({ success: true, data: planName });
+    expect(result.data).toEqual({ success: true, returnData: planName });
 
     const admin = createAdminTestClient();
     const { data: row } = await admin
@@ -76,7 +76,7 @@ describe("newMaintenancePlanAction", () => {
     );
 
     expect(result.error).toBeUndefined();
-    expect(result.data).toEqual({ success: true, data: planName });
+    expect(result.data).toEqual({ success: true, returnData: planName });
 
     const admin = createAdminTestClient();
     const { data: row } = await admin

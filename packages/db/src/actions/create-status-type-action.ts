@@ -38,5 +38,5 @@ export async function createStatusTypeAction(
     };
   }
 
-  return { data: { success: true, data: status.service_name } };
+  return { data: { success: true, returnData: status.service_name } };
 }

@@ -4,7 +4,7 @@ export type ErrorType = string | null | PostgrestError;
 
 export type ActionResultSuccess =
   | { error: ErrorType; data?: undefined }
-  | { error?: ErrorType; data: { success: true; data?: string } };
+  | { error?: ErrorType; data: { success: true; returnData?: string } };
 
 export type DuplicateReferenceConflict = {
   kind: "duplicate_reference_tags";

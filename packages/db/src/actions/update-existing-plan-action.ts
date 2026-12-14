@@ -35,6 +35,6 @@ export async function updatePlanAction(
   }
 
   return {
-    data: { success: true, data: plan.maintenance_plan_name },
+    data: { success: true, returnData: plan.maintenance_plan_name },
   };
 }

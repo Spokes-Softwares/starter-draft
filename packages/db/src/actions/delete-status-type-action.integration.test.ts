@@ -81,7 +81,7 @@ describe("deleteStatusTypeAction", () => {
     );
 
     expect(result.error).toBe(
-      "Cannot delete this status because it is currently assigned to one or more assets.",
+      "Cannot delete this status because it is currently assigned to one or more assets. Please re-assign these assets to a different status.",
     );
     expect(result.data).toBeUndefined();
   });

@@ -17,10 +17,7 @@ const createdPlanIds: string[] = [];
 afterEach(async () => {
   if (createdPlanIds.length === 0) return;
   const admin = createAdminTestClient();
-  await admin
-    .from("asset_maintenance_plan")
-    .delete()
-    .in("id", createdPlanIds);
+  await admin.from("asset_maintenance_plan").delete().in("id", createdPlanIds);
   createdPlanIds.length = 0;
 });
 
@@ -64,7 +61,7 @@ describe("updatePlanAction", () => {
     );
 
     expect(result.error).toBeUndefined();
-    expect(result.data).toEqual({ success: true, data: updatedName });
+    expect(result.data).toEqual({ success: true, returnData: updatedName });
 
     const admin = createAdminTestClient();
     const { data: row } = await admin
