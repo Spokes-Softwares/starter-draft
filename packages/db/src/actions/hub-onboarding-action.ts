@@ -4,7 +4,6 @@ import { createAdminClient } from "@repo/db/admin";
 import type { Database } from "../types";
 import { ActionResultSuccess, HubOnboardInput } from "./types";
 
-
 export default async function hubOnboardAction(
   client: SupabaseClient<Database>,
   values: HubOnboardInput,

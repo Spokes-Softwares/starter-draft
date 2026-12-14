@@ -29,5 +29,5 @@ export async function newMaintenancePlanAction(
     };
   }
 
-  return { data: { success: true, data: plan.maintenance_plan_name } };
+  return { data: { success: true, returnData: plan.maintenance_plan_name } };
 }
