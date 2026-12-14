@@ -115,6 +115,12 @@ file_size_limit = "50MiB"
 # allowed_mime_types = ["image/png", "image/jpeg"]
 # objects_path = "./images"
 
+# Uploaded on supabase start and db reset, after the bucket migration.
+# Object path: onboard-examples/download-example.csv
+[storage.buckets.onboard-examples]
+public = true
+objects_path = "./seed/download-example.csv"
+
 # Allow connections via S3 compatible clients
 [storage.s3_protocol]
 enabled = true

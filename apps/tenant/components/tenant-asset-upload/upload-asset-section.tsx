@@ -15,6 +15,7 @@ import {
   AssetType,
   TenantHub,
 } from "@repo/db/queries/get-actions/types";
+import { createSupabaseClient } from "@repo/db/client";
 import AvailableAssetTypes from "./available-asset-types";
 
 type UploadAssetSectionProps = {
@@ -22,6 +23,20 @@ type UploadAssetSectionProps = {
   tenantHubList: TenantHub[];
   serviceStatusList: AssetServiceStatusList[];
 };
+
+async function handleDownloadFile() {
+  const supabase = createSupabaseClient();
+  const { data, error } = await supabase.storage
+    .from("onboard-examples")
+    .download("download-example.csv");
+  if (error || !data) return;
+  const url = URL.createObjectURL(data);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "asset-onboarding-template.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+}
 
 export default function UploadAssetSection({
   assetTypeList,
@@ -33,7 +48,11 @@ export default function UploadAssetSection({
       <CardHeader className="shrink-0">
         <div className="flex items-center">
           <Heading variant="h3">Upload assets</Heading>
-          <Button className="ml-auto" type="button">
+          <Button
+            className="ml-auto"
+            type="button"
+            onClick={() => handleDownloadFile()}
+          >
             <Download />
             CSV Template
           </Button>

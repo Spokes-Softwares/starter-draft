@@ -1,0 +1,6 @@
+// One asset per row. Do not rename the columns.,,
+// Reference_tags are to help you and the hubs identify which assets are which. Ideally the tags would match what you have physically on your asset such as a frame number or a custom number/tag.,"Asset_type is what kind of asset you are onboarding. These are pre-set by yourself on your portal. If you want to create a new one, you will have to pop onto your asset type management page. They are case-insensitive, so don’t worry about capitals! ",Service_status - What initial status do you want your assets to have when they are uploaded? These are pre-set by yourself on your portal. You can manage this list on your app.
+reference_tag,asset_type,service_status
+123,bike,In service
+Abc123!,e-bike,Awaiting parts
+required,Cargo,Monitor
