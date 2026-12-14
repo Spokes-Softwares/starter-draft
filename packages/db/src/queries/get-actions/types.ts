@@ -8,7 +8,7 @@ export type DashboardStats = {
 
 export type Tenant = Tables<"tenants">;
 
-export type tenantHub = {
+export type TenantHub = {
   id: string;
   display_name: string;
   tenant_id: string;
@@ -69,3 +69,8 @@ export type AssetServiceStatus = {
 };
 
 export type AssetServiceStatusList = Tables<"asset_service_status">;
+
+export type AssetType = {
+  id: string;
+  asset_type: string;
+};

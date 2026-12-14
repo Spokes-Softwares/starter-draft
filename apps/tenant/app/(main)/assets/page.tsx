@@ -6,20 +6,23 @@ import getCurrentUserProfile from "@repo/db/queries/user/get-current-user-profil
 import signOutAction from "@repo/db/actions/sign-out-action";
 import { Asset } from "@repo/db/queries/get-actions/types";
 
-function AssetPageOverviewContent({ tenantAssets }: { tenantAssets: Asset[] }) {
-  return(
+function AssetPageOverviewContent({
+  tenantAssets,
+}: {
+  tenantAssets: Asset[];
+}): React.ReactElement {
+  return (
     <section className="grid grid-cols-3 gap-4">
-     {tenantAssets.map((asset)=> (
-      <div key={asset.id}>
-        <p>{asset.reference_tag}</p>
-      </div>
-     ))}
-
+      {tenantAssets.map((asset) => (
+        <div key={asset.id}>
+          <p>{asset.reference_tag}</p>
+        </div>
+      ))}
     </section>
-  )
+  );
 }
 
-export default async function AssetPageOverview() {
+export default async function AssetPageOverview(): Promise<React.ReactElement | void> {
   const client = await createSupabaseServerClient();
   const user = await getCurrentUserProfile(client);
   const { tenantId } = user;

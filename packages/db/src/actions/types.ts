@@ -6,6 +6,24 @@ export type ActionResultSuccess =
   | { error: ErrorType; data?: undefined }
   | { error?: ErrorType; data: { success: true; data?: string } };
 
+export type DuplicateReferenceConflict = {
+  kind: "duplicate_reference_tags";
+  tags: string[];
+};
+
+export type CreateAssetsResult =
+  | { error: ErrorType; data?: undefined; conflict?: undefined }
+  | { error?: undefined; data: { success: true }; conflict?: undefined }
+  | {
+      error?: undefined;
+      data?: undefined;
+      conflict: DuplicateReferenceConflict;
+    };
+
+export type CreateAssetsOptions = {
+  allowDuplicateReferences?: boolean;
+};
+
 export type NewPlanFormValues = {
   name: string;
   metadata: {

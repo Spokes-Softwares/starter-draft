@@ -567,6 +567,10 @@ export type Database = {
       is_hub_user: { Args: { p_hub_id: string }; Returns: boolean };
       is_operator: { Args: never; Returns: boolean };
       is_tenant: { Args: { p_tenant_id: string }; Returns: boolean };
+      onboard_assets: {
+        Args: { primary_hub_id: string; primary_rows: Json };
+        Returns: undefined;
+      };
       tenant_hub_monthly_in_service_counts: {
         Args: { p_months?: number; p_tenant_id: string };
         Returns: {

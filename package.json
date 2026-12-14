@@ -46,6 +46,7 @@
     "eslint": "catalog:",
     "lucide-react": "catalog:",
     "next-themes": "catalog:",
+    "papaparse": "catalog:",
     "react-hook-form": "catalog:",
     "zod": "catalog:"
   },
