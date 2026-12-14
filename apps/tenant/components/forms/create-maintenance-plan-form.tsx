@@ -55,6 +55,9 @@ export default function CreateNewMaintenancePlanForm({
         additionalInformation: isEditing
           ? planDescription.data?.additionalInformation
           : "",
+        rrp: isEditing ? planDescription.data?.rrp : "",
+        timeToComplete: isEditing ? planDescription.data?.timeToComplete : "",
+        estimatedCost: isEditing ? planDescription.data?.estimatedCost : "",
       },
     },
   });
@@ -130,6 +133,41 @@ export default function CreateNewMaintenancePlanForm({
           />
           <FieldError errors={[errors.metadata?.parts]} />
         </Field>
+        <div className="grid grid-cols-3 gap-4">
+          <Field>
+            <FieldLabel>Time to Complete:</FieldLabel>
+            <Input
+              id="time-to-complete"
+              type="text"
+              aria-invalid={!!errors.metadata?.timeToComplete}
+              {...register("metadata.timeToComplete")}
+              placeholder="e.g. 30-45 mins"
+            />
+            <FieldError errors={[errors.metadata?.timeToComplete]} />
+          </Field>
+          <Field>
+            <FieldLabel>Estimated Cost:</FieldLabel>
+            <Input
+              id="estimated-cost"
+              type="text"
+              aria-invalid={!!errors.metadata?.estimatedCost}
+              {...register("metadata.estimatedCost")}
+              placeholder="e.g. £15"
+            />
+            <FieldError errors={[errors.metadata?.estimatedCost]} />
+          </Field>
+          <Field>
+            <FieldLabel>RRP:</FieldLabel>
+            <Input
+              id="rrp"
+              type="text"
+              aria-invalid={!!errors.metadata?.rrp}
+              {...register("metadata.rrp")}
+              placeholder="e.g. £45"
+            />
+            <FieldError errors={[errors.metadata?.rrp]} />
+          </Field>
+        </div>
         <Field>
           <FieldLabel>Additional Info:</FieldLabel>
           <Textarea

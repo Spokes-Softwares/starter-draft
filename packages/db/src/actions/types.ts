@@ -11,7 +11,19 @@ export type NewPlanFormValues = {
   metadata: {
     description: string;
     parts?: string | undefined;
+    timeToComplete?: string | undefined;
+    estimatedCost?: string | undefined;
+    rrp?: string | undefined;
     additionalInformation?: string | undefined;
+  };
+};
+
+export type NewStatusTypeFormValues = {
+  name: string;
+  metadata: {
+    description: string;
+    additionalInformation?: string | undefined;
+    colour?: string | undefined;
   };
 };
 

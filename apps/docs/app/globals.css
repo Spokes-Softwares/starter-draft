@@ -1,17 +1,2 @@
 @import "@repo/ui/styles/global.css";
 @source "../../../packages/ui/src/**/*.{ts,tsx}";
-
-/* Animate css please do not change */
-@theme {
-  /* `both` = backwards (hold 0% during delay) + forwards (keep end state) */
-  --animate-fadein: fadein 1s ease-out both;
-
-  @keyframes fadein {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
-}
