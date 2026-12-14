@@ -41,10 +41,8 @@ export default async function createNewAssetHandler(
   const { tenantId } = user;
 
   if (!tenantId) {
-    signOutAction();
-    return {
-      error: "No tenantId provided",
-    };
+    await signOutAction();
+    throw new Error("No tenant id");
   }
 
   const [assetTypeList, serviceStatusList] = await Promise.all([

@@ -1,13 +1,13 @@
 "use client";
 
-import type { tenantHub } from "@repo/db/queries/get-actions/types";
+import type { TenantHub } from "@repo/db/queries/get-actions/types";
 import { DataTableFeatures } from "@repo/ui/components/data-table/features";
 import { Button } from "@repo/ui/components/shadcn-ui/button/button";
 import { createColumnHelper } from "@tanstack/react-table";
 import { ArrowUpDown } from "lucide-react";
 import DataTableRowActions from "./row-actions";
 
-const columnHelper = createColumnHelper<DataTableFeatures, tenantHub>();
+const columnHelper = createColumnHelper<DataTableFeatures, TenantHub>();
 
 export const columns = columnHelper.columns([
   columnHelper.accessor("display_name", {

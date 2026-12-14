@@ -10,11 +10,12 @@ import TenantSettingsTab from "./tenant-settings/tenant-settings";
 import HubOnboarding from "../hub-onboard/hub-onboard";
 import type {
   Asset,
+  AssetType,
   Tenant,
-  tenantHub,
+  TenantHub,
 } from "@repo/db/queries/get-actions/types";
 import type { TenantAssetServiceCount } from "@repo/db/queries/get-actions/list-tenant-asset-service-counts";
-import { TenantAssetTypeCount } from "@repo/db/queries/get-actions/list-tenant-asset-types";
+import { TenantAssetTypeCount } from "@repo/db/queries/get-actions/view-tenant-asset-types";
 
 export default function TenantTabs({
   hubs,
@@ -24,7 +25,7 @@ export default function TenantTabs({
   serviceCounts,
   assetTypes,
 }: {
-  hubs: tenantHub[];
+  hubs: TenantHub[];
   assets: Asset[];
   tenantId: string;
   tenant: Tenant;

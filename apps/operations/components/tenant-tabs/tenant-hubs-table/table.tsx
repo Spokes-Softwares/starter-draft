@@ -1,10 +1,10 @@
 "use client";
 
-import type { tenantHub } from "@repo/db/queries/get-actions/types";
+import type { TenantHub } from "@repo/db/queries/get-actions/types";
 import DataTable from "@repo/ui/components/data-table/table";
 import { columns } from "./columns";
 
-export default function TenantHubsDataTable({ data }: { data: tenantHub[] }) {
+export default function TenantHubsDataTable({ data }: { data: TenantHub[] }) {
   const tableFilter = {
     columnId: "display_name",
     placeholder: "Filter Hubs...",

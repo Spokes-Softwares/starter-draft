@@ -1,5 +1,5 @@
 import { HubMonthlyInServiceCount } from "@repo/db/queries/get-actions/list-hub-monthly-in-service-counts";
-import { tenantHub } from "@repo/db/queries/get-actions/types";
+import { TenantHub } from "@repo/db/queries/get-actions/types";
 import { ChartConfig } from "@repo/ui/components/shadcn-ui/chart";
 import { eachMonthOfInterval, startOfMonth, subMonths, format } from "date-fns";
 
@@ -8,7 +8,7 @@ It returns how many assets are in service at the beginning end of each month. */
 
 export function resolveLineChartData(
   monthlyInServiceCounts: HubMonthlyInServiceCount[],
-  hubs: tenantHub[],
+  hubs: TenantHub[],
 ) {
   /* Get todays date.
     Use eachMonthOfInterval to grab the latest 6 months from the given date (now) */
@@ -42,7 +42,7 @@ export function resolveLineChartData(
   return chartData;
 }
 
-export function resolveChartConfig(hubs: tenantHub[]) {
+export function resolveChartConfig(hubs: TenantHub[]) {
   const chartConfig = Object.fromEntries(
     hubs.map((hub, i) => [
       hub.id,

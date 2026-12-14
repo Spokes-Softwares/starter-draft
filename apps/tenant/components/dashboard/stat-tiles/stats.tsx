@@ -1,5 +1,5 @@
 import type { HubMonthlyInServiceCount } from "@repo/db/queries/get-actions/list-hub-monthly-in-service-counts";
-import { tenantHub } from "@repo/db/queries/get-actions/types";
+import { TenantHub } from "@repo/db/queries/get-actions/types";
 import { resolveDonutChartData } from "@repo/ui/components/charts/donut-chart/resolve-donut-chart-data";
 import { DonutChartCard } from "@repo/ui/components/charts/donut-chart/donut-chart-card";
 import {
@@ -17,7 +17,7 @@ export default function TenantDashboardStats({
   monthlyInServiceCounts,
   assetServiceCount,
 }: {
-  hubs: tenantHub[];
+  hubs: TenantHub[];
   monthlyInServiceCounts: HubMonthlyInServiceCount[];
   assetServiceCount: TenantAssetServiceCount[];
 }) {

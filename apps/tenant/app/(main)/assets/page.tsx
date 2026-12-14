@@ -22,13 +22,13 @@ function AssetPageOverviewContent({
   );
 }
 
-export default async function AssetPageOverview(): Promise<React.ReactElement | void> {
+export default async function AssetPageOverview(): Promise<React.ReactElement> {
   const client = await createSupabaseServerClient();
   const user = await getCurrentUserProfile(client);
   const { tenantId } = user;
   if (!tenantId) {
     await signOutAction();
-    return;
+    throw new Error("No tenant id");
   }
   const tenantAssets = await listAssetsForTenant(client, tenantId);
 

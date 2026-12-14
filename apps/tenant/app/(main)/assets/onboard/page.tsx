@@ -33,14 +33,14 @@ function OnboardAssetsPageContent({
   );
 }
 
-export default async function OnboardAssetPage(): Promise<React.ReactElement | void> {
+export default async function OnboardAssetPage(): Promise<React.ReactElement> {
   const client = await createSupabaseServerClient();
   const user = await getCurrentUserProfile(client);
   const { tenantId } = user;
 
   if (!tenantId) {
     await signOutAction();
-    return;
+    throw new Error("No tenant id");
   }
 
   const [assetTypeList, tenantHubList, serviceStatusList] = await Promise.all([
