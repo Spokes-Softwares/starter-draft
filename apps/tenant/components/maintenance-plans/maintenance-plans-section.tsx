@@ -33,24 +33,36 @@ export default function MaintenancePlanSection({
     resolvedPlan?.metadata,
   );
 
+  if (!planDescription.data) {
+    return "There has been an error retrieving the plan details, please refresh and try again";
+  }
+  const {
+    description,
+    parts,
+    timeToComplete,
+    estimatedCost,
+    rrp,
+    additionalInformation,
+  } = planDescription.data;
+
   const descriptionInformation = [
-    { title: "Description", data: planDescription.data?.description },
-    { title: "Parts Needed", data: planDescription.data?.parts || "None" },
+    { title: "Description", data: description },
+    { title: "Parts Needed", data: parts || "None" },
     {
       title: "Additional Information",
-      data: planDescription.data?.additionalInformation || "None",
+      data: additionalInformation || "None",
     },
     {
       title: "Estimated Time of completion",
-      data: planDescription.data?.timeToComplete || "None",
+      data: timeToComplete || "None",
     },
     {
       title: "Estimated Cost of Work",
-      data: planDescription.data?.estimatedCost || "None",
+      data: estimatedCost || "None",
     },
     {
       title: "RRP",
-      data: planDescription.data?.rrp || "None",
+      data: rrp || "None",
     },
   ];
 

@@ -19,7 +19,7 @@ export default function WhatIsTenantPortalSection() {
         </p>
         <div className="grid sm:grid-cols-3 gap-4">
           {tenantOverviewData.map((data, index) => (
-            <AnimationFadeIn delay={500 + index * 100} key={data.key}>
+            <AnimationFadeIn delay={500 + index * 100} key={data.title}>
               <OverviewTile title={data.title} data={data.data} />
             </AnimationFadeIn>
           ))}

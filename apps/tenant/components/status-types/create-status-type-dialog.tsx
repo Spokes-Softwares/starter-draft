@@ -25,6 +25,14 @@ export default function CreateStatusTypeDialog({
 }) {
   const [isOpen, setIsOpen] = useState(false);
 
+  const editingDescription = isEditing
+    ? "Update the details of this status type for all of your hubs."
+    : "Use this space to create a new asset status type which will be available across all of your hubs.";
+
+  const editOrCreateText = isEditing
+    ? "Edit status type"
+    : "Create a new status type";
+
   return (
     <Dialog
       open={isOpen || isEditing}
@@ -45,14 +53,8 @@ export default function CreateStatusTypeDialog({
       />
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            {isEditing ? "Edit status type" : "Create a new status type"}
-          </DialogTitle>
-          <DialogDescription>
-            {isEditing
-              ? "Update the details of this status type for all of your hubs."
-              : "Use this space to create a new asset status type which will be available across all of your hubs."}
-          </DialogDescription>
+          <DialogTitle>{editOrCreateText}</DialogTitle>
+          <DialogDescription>{editingDescription}</DialogDescription>
         </DialogHeader>
         <CreateStatusTypeForm
           key={`${isEditing}-${resolvedStatus?.id ?? "new"}`}

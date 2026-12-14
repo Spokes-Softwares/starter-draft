@@ -1,5 +1,5 @@
 import { SupabaseClient } from "@supabase/supabase-js";
-import { Database, Tables } from "../../types";
+import { Database } from "../../types";
 import { AssetServiceStatusList } from "./types";
 
 export async function fetchAssetServiceStatusList(

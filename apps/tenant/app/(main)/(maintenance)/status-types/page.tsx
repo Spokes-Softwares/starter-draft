@@ -20,7 +20,7 @@ export default async function AssetStatusPage() {
   const user = await getCurrentUserProfile(client);
   const { tenantId } = user;
 
-  if (tenantId === null) {
+  if (!tenantId) {
     await signOutAction();
     return;
   }
