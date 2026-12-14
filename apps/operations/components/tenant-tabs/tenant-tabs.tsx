@@ -10,7 +10,6 @@ import TenantSettingsTab from "./tenant-settings/tenant-settings";
 import HubOnboarding from "../hub-onboard/hub-onboard";
 import type {
   Asset,
-  AssetType,
   Tenant,
   TenantHub,
 } from "@repo/db/queries/get-actions/types";

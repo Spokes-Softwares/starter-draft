@@ -23,7 +23,7 @@ export default function AssetUploadPreviewTable({
   fileName,
   onChangeFile,
   className,
-}: AssetUploadPreviewTableProps):React.ReactElement {
+}: AssetUploadPreviewTableProps): React.ReactElement {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (

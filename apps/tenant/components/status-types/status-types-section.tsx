@@ -36,8 +36,7 @@ export default function StatusTypesSection({
   const statusMetadata = statusTypeMetadataSchema.safeParse(
     resolvedStatus?.metadata,
   );
-  const resolvedColour =
-    STATUS_COLOURS[statusMetadata.data?.colour ?? "slate"];
+  const resolvedColour = STATUS_COLOURS[statusMetadata.data?.colour ?? "slate"];
 
   const detailInformation = [
     {
@@ -111,15 +110,15 @@ export default function StatusTypesSection({
                 statusId={resolvedStatus.id}
                 setIsEditing={setIsEditing}
               />
-                <Badge
-                  variant="outline"
-                  className={cn("gap-1.5 capitalize", resolvedColour.badge)}
-                >
-                  <span
-                    className={cn("size-2 rounded-full", resolvedColour.dot)}
-                  />
-                  {resolvedStatus.service_name}
-                </Badge>
+              <Badge
+                variant="outline"
+                className={cn("gap-1.5 capitalize", resolvedColour.badge)}
+              >
+                <span
+                  className={cn("size-2 rounded-full", resolvedColour.dot)}
+                />
+                {resolvedStatus.service_name}
+              </Badge>
               {detailInformation.map((item) => (
                 <div className="grid" key={item.title}>
                   <p className="text-lg underline">{item.title}</p>

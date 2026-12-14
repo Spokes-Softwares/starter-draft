@@ -47,7 +47,6 @@ export default function PreviewAndSubmitDialog({
   clearFile,
   isSuccess,
 }: PreviewAndSubmitDialogProps): React.ReactElement {
-    
   const [isUploading, setIsUploading] = useState<boolean>(false);
   const [error, setError] = useState<ErrorType>(null);
   const [duplicateTags, setDuplicateTags] = useState<string[] | null>(null);

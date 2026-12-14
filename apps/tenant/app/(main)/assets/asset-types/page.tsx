@@ -1,8 +1,7 @@
-
-function AssetTypesPageContent():React.ReactElement {
+function AssetTypesPageContent(): React.ReactElement {
   return <div>Asset Type Page content goes here</div>;
 }
 
-export default async function AssetTypesPage():Promise<React.ReactElement> {
+export default async function AssetTypesPage(): Promise<React.ReactElement> {
   return <AssetTypesPageContent />;
 }

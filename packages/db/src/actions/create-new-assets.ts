@@ -6,7 +6,6 @@ import {
   AssetType,
 } from "../queries/get-actions/types";
 
-
 export async function createNewAsset(
   client: SupabaseClient<Database>,
   values: { hubId: string },
