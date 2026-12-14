@@ -169,10 +169,7 @@ export default function CreateStatusTypeForm({
       {error && (
         <ErrorHandling
           errorTitle="There was an error"
-
-const errorDescription = typeof error === "string" ? error : error.message
-
-          errorDescription={errorDescription}
+          errorDescription={typeof error === "string" ? error : error.message}
         />
       )}
       {success && <div>Successfully saved</div>}
