@@ -61,7 +61,7 @@ export default function HubOnboardForm({ tenantId }: { tenantId: string }) {
     }
 
     setSuccess(true);
-    setCreatedHub(result.data!.data ?? "");
+    setCreatedHub(result.data!.returnData ?? "");
     reset({
       tenantId,
       ...emptyHubFields,

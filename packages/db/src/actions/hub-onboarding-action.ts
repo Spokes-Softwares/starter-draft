@@ -4,7 +4,6 @@ import { createAdminClient } from "@repo/db/admin";
 import type { Database } from "../types";
 import { ActionResultSuccess, HubOnboardInput } from "./types";
 
-
 export default async function hubOnboardAction(
   client: SupabaseClient<Database>,
   values: HubOnboardInput,
@@ -56,5 +55,5 @@ export default async function hubOnboardAction(
     return { error: hubUserError.message };
   }
 
-  return { data: { success: true, data: hub.display_name } };
+  return { data: { success: true, returnData: hub.display_name } };
 }

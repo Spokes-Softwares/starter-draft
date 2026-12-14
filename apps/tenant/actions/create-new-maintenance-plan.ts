@@ -33,7 +33,11 @@ export async function createNewMaintenancePlanHandler(
       error: "Not authorised",
     };
   }
-  const result = await newMaintenancePlanAction(client, parsedValues.data, tenantId);
+  const result = await newMaintenancePlanAction(
+    client,
+    parsedValues.data,
+    tenantId,
+  );
   if (result.data) {
     revalidatePath("/maintenance-plans");
   }
