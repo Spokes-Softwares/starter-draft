@@ -64,6 +64,7 @@ export default function OnboardAssetForm({
 
     Papa.parse<Record<string, unknown>>(parseFile.data, {
       header: true,
+      comments:"//",
       skipEmptyLines: "greedy",
       complete: (results) => {
         const requiredHeaders = REQUIRED_HEADERS;
