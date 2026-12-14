@@ -3,8 +3,8 @@ import type { TenantAssetServiceCount } from "@repo/db/queries/get-actions/list-
 import AssetServiceChart from "@/components/charts/service-status/asset-service-status-chart";
 import TenantAssetsTable from "./table";
 import StatTile from "@repo/ui/components/dashboards/stat-tile";
-import { TenantAssetTypeCount } from "@repo/db/queries/get-actions/list-tenant-asset-types";
 import AssetTypeChart from "@/components/charts/asset-type/asset-type-chart";
+import { TenantAssetTypeCount } from "@repo/db/queries/get-actions/view-tenant-asset-types";
 
 function countForStatus(counts: TenantAssetServiceCount[], status: string) {
   return counts.reduce((sum, row) => {

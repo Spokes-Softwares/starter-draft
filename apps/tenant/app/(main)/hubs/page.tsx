@@ -1,13 +1,13 @@
 import TenantHubsDataTable from "@/components/list-hubs-table/hubs-data-table";
 import signOutAction from "@repo/db/actions/sign-out-action";
 import { listHubsForTenant } from "@repo/db/queries/get-actions/list-hubs-for-tenant";
-import { tenantHub } from "@repo/db/queries/get-actions/types";
+import { TenantHub } from "@repo/db/queries/get-actions/types";
 import getCurrentUserProfile from "@repo/db/queries/user/get-current-user-profile";
 import { createSupabaseServerClient } from "@repo/db/server";
 import PageHeader from "@repo/ui/shared/page-layouts/pageHeader";
 import PageShell from "@repo/ui/shared/page-layouts/pageShell";
 
-async function HubsPageContent({ hubs }: { hubs: tenantHub[] }) {
+async function HubsPageContent({ hubs }: { hubs: TenantHub[] }) {
   return <TenantHubsDataTable data={hubs} />;
 }
 
@@ -17,7 +17,7 @@ export default async function HubsPage() {
 
   if (user.tenantId === null) {
     await signOutAction();
-    return;
+    throw new Error("No tenant id");
   }
   const hubs = await listHubsForTenant(client, user.tenantId);
 

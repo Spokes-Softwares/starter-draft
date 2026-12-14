@@ -1,10 +1,10 @@
-import { tenantHub } from "@repo/db/queries/get-actions/types";
+import { TenantHub } from "@repo/db/queries/get-actions/types";
 import { RadarChartData } from "@repo/ui/components/charts/types";
 
 const MIN_RADAR_POINTS = 6;
 
 export default function resolveRadarChartData(
-  hubs: tenantHub[],
+  hubs: TenantHub[],
 ): RadarChartData {
   const chartData = hubs.map((hub) => ({
     hubName: hub.display_name ?? hub.id,

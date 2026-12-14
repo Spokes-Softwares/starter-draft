@@ -6,7 +6,7 @@ import {
   type HubMonthlyInServiceCount,
 } from "@repo/db/queries/get-actions/list-hub-monthly-in-service-counts";
 import { listHubsForTenant } from "@repo/db/queries/get-actions/list-hubs-for-tenant";
-import { tenantHub } from "@repo/db/queries/get-actions/types";
+import { TenantHub } from "@repo/db/queries/get-actions/types";
 import getCurrentUserProfile from "@repo/db/queries/user/get-current-user-profile";
 import { createSupabaseServerClient } from "@repo/db/server";
 import PageHeader from "@repo/ui/shared/page-layouts/pageHeader";
@@ -21,7 +21,7 @@ async function TenantDashboardPageContent({
   monthlyInServiceCounts,
   assetStatusCount,
 }: {
-  hubs: tenantHub[];
+  hubs: TenantHub[];
   monthlyInServiceCounts: HubMonthlyInServiceCount[];
   assetStatusCount: TenantAssetServiceCount[];
 }) {
@@ -41,7 +41,7 @@ export default async function TenantDashboard() {
 
   if (tenantId === null) {
     await signOutAction();
-    return;
+    throw new Error("No tenant id");
   }
 
   const [assetCount, hubs, monthlyInServiceCounts, assetStatusCount] =

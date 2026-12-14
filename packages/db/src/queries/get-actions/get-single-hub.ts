@@ -1,11 +1,11 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "../../types";
-import type { tenantHub } from "./types";
+import type { TenantHub } from "./types";
 
 export async function getSingleHubDetails(
   client: SupabaseClient<Database>,
   hubId: string,
-): Promise<tenantHub | null> {
+): Promise<TenantHub | null> {
   const { data } = await client
     .from("tenant_hubs")
     .select("id, display_name, tenant_id, created_at, assets(count)")

@@ -25,7 +25,7 @@ export default async function MaintenancePlanPage() {
 
   if (tenantId === null) {
     await signOutAction();
-    return;
+    throw new Error("No tenant id");
   }
 
   const maintenancePlans = await listMaintenancePlansForTenant(

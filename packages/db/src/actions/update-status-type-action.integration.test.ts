@@ -59,7 +59,7 @@ describe("updateStatusTypeAction", () => {
     );
 
     expect(result.error).toBeUndefined();
-    expect(result.data).toEqual({ success: true, data: updatedName });
+    expect(result.data).toEqual({ success: true, returnData: updatedName });
 
     const admin = createAdminTestClient();
     const { data: row } = await admin

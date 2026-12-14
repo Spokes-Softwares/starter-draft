@@ -22,7 +22,7 @@ export default async function AssetStatusPage() {
 
   if (!tenantId) {
     await signOutAction();
-    return;
+    throw new Error("No tenant id");
   }
 
   const assetServiceStatus = await fetchAssetServiceStatusList(

@@ -8,7 +8,7 @@ import { createSupabaseServerClient } from "@repo/db/server";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-export default async function signOutAction() {
+export default async function signOutAction(): Promise<never> {
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();
 

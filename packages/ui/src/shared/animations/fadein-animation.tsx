@@ -22,7 +22,7 @@ export default function AnimationFadeIn({
     It allows us to observe changes within the top level viewport.  */
     const observer = new IntersectionObserver(
       /* 'entry' in this case would be the description of the DOM element being watched.
-      i.e. is it intersecting? how much is visible etc?  */
+    i.e. is it intersecting? how much is visible etc?  */
       ([entry]) => {
         /* isIntersecting is a boolean value on whether or not the element is being viewed (intersected) by the viewport */
         if (entry?.isIntersecting) {
@@ -30,8 +30,9 @@ export default function AnimationFadeIn({
           observer.disconnect();
         }
       },
+
       /* Threshold is how much of the element has to be visible before the action takes place. 0.1 = 10%.
-      0.5 would = 50% of element before animation kicks in*/
+    0.5 would = 50% of element before animation kicks in*/
       { threshold: 0.1 },
     );
 
@@ -42,10 +43,7 @@ export default function AnimationFadeIn({
   return (
     <div
       ref={ref}
-      className={cn(
-        className,
-        `opacity-0${isVisible ? " animate-fadein" : ""}`,
-      )}
+      className={cn(className, `opacity-0${isVisible ? "animate-fadein" : ""}`)}
       style={isVisible ? { animationDelay: `${delay}ms` } : undefined}
     >
       {children}
