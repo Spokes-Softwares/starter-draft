@@ -7,25 +7,24 @@ import {
   type HubOnboardValues,
 } from "@/components/forms/hub-onboard/schema";
 import { createSupabaseServerClient } from "@repo/db/server";
-import hubOnboardAction, {
-  type HubOnboardResult,
-} from "@repo/db/actions/hub-onboarding-action";
-
-export type { HubOnboardResult };
+import hubOnboardAction from "@repo/db/actions/hub-onboarding-action";
+import { ActionResultSuccess } from "@repo/db/actions/types";
 
 export default async function handleHubOnboard(
   values: HubOnboardValues,
-): Promise<HubOnboardResult> {
+): Promise<ActionResultSuccess> {
   const parsedValues = hubOnboardSchema.safeParse(values);
 
   if (!parsedValues.success) {
     return {
-      error: parsedValues.error.issues[0]?.message ?? "Invalid inputs received",
+      error:
+        parsedValues.error.issues[0]?.message ??
+        "Invalid inputs received in the handler",
     };
   }
 
-  const supabase = await createSupabaseServerClient();
-  const result = await hubOnboardAction(supabase, parsedValues.data);
+  const client = await createSupabaseServerClient();
+  const result = await hubOnboardAction(client, parsedValues.data);
 
   if (result.data) {
     revalidatePath(`/tenants/${parsedValues.data.tenantId}`);

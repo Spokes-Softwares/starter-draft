@@ -12,7 +12,6 @@ export async function listAllAssets(
     )
     .throwOnError();
 
-  console.log(data.length);
   return data.map(({ asset_service_status, ...asset }) => ({
     ...asset,
     service_status: asset_service_status.service_name,

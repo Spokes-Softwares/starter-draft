@@ -9,7 +9,7 @@ export async function getSingleAssetDetails(
   const { data } = await client
     .from("assets")
     .select(
-      "id, created_at, reference_tag, hub_id, asset_service_status!inner(service_name), asset_types!inner(asset_type), maintenance_records(id, created_at, created_by, metadata, parts, maintenance_tier, asset_maintenance_tier(maintenance_tier_name))",
+      "id, created_at, reference_tag, hub_id, asset_service_status!inner(service_name), asset_types!inner(asset_type), maintenance_records(id, created_at, created_by, metadata, parts, maintenance_plan, asset_maintenance_plan(maintenance_plan_name))",
     )
     .eq("id", asset_id)
     .order("created_at", {

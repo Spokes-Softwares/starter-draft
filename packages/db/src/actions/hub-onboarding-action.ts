@@ -2,24 +2,12 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { createAdminClient } from "@repo/db/admin";
 import type { Database } from "../types";
-
-export type HubOnboardInput = {
-  tenantId: string;
-  hubDisplayName: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  password: string;
-};
-
-export type HubOnboardResult =
-  | { error: string; data?: undefined }
-  | { error?: undefined; data: { success: true; hub: string } };
+import { ActionResultSuccess, HubOnboardInput } from "./types";
 
 export default async function hubOnboardAction(
   client: SupabaseClient<Database>,
   values: HubOnboardInput,
-): Promise<HubOnboardResult> {
+): Promise<ActionResultSuccess> {
   const { data: hub, error: hubTableError } = await client
     .from("tenant_hubs")
     .insert({
@@ -67,5 +55,5 @@ export default async function hubOnboardAction(
     return { error: hubUserError.message };
   }
 
-  return { data: { success: true, hub: hub.display_name } };
+  return { data: { success: true, returnData: hub.display_name } };
 }
