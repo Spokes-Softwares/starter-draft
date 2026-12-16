@@ -5,6 +5,7 @@ import {
   CardDescription,
   CardHeader,
 } from "@repo/ui/components/shadcn-ui/card";
+import AnimationFadeIn from "@repo/ui/shared/animations/fadein-animation";
 
 type AvailableAssetTypesProps = {
   assetTypeList: AssetType[];
@@ -26,10 +27,12 @@ export default function AvailableAssetTypes({
         </CardDescription>
       </CardHeader>
       <CardContent className="grid min-h-0 flex-1 auto-rows-max grid-cols-2 gap-4 overflow-y-auto">
-        {assetTypeList.map((type) => (
-          <div key={type.id} className="p-2 border rounded-xl bg-primary/20">
-            {type.asset_type}
-          </div>
+        {assetTypeList.map((type, index) => (
+          <AnimationFadeIn delay={100 + index * 100}  key={type.id}>
+            <div className="p-2 border rounded-xl bg-primary/20">
+              {type.asset_type}
+            </div>
+          </AnimationFadeIn>
         ))}
       </CardContent>
     </Card>

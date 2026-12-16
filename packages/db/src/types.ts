@@ -167,18 +167,21 @@ export type Database = {
           asset_type: string
           created_at: string
           id: string
+          metadata: Json | null
           tenant_id: string
         }
         Insert: {
           asset_type: string
           created_at?: string
           id?: string
+          metadata?: Json | null
           tenant_id: string
         }
         Update: {
           asset_type?: string
           created_at?: string
           id?: string
+          metadata?: Json | null
           tenant_id?: string
         }
         Relationships: [

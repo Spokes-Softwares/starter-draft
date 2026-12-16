@@ -3,14 +3,14 @@
 -- Per-hub counts: Hub1=12, Hub2=8, Hub3=15, Hub4=20, Hub5=10, Hub6=6, Hub7=14, Hub8=9 (94 total).
 -- Initial asset_service_status_events rows come from the assets insert trigger.
 
-insert into public.asset_types (id, tenant_id, asset_type)
+insert into public.asset_types (id, tenant_id, asset_type, metadata)
 values
-  ('aaaaaaa1-aaaa-4aaa-8aaa-aaaaaaaaaa01'::uuid, '44444444-4444-4444-8444-444444444441'::uuid, 'Bike'),
-  ('aaaaaaa1-aaaa-4aaa-8aaa-aaaaaaaaaa02'::uuid, '44444444-4444-4444-8444-444444444441'::uuid, 'E-Bike'),
-  ('aaaaaaa1-aaaa-4aaa-8aaa-aaaaaaaaaa03'::uuid, '44444444-4444-4444-8444-444444444441'::uuid, 'Cargo'),
-  ('aaaaaaa2-aaaa-4aaa-8aaa-aaaaaaaaaa01'::uuid, '44444444-4444-4444-8444-444444444442'::uuid, 'Bike'),
-  ('aaaaaaa2-aaaa-4aaa-8aaa-aaaaaaaaaa02'::uuid, '44444444-4444-4444-8444-444444444442'::uuid, 'E-Bike'),
-  ('aaaaaaa2-aaaa-4aaa-8aaa-aaaaaaaaaa03'::uuid, '44444444-4444-4444-8444-444444444442'::uuid, 'Cargo');
+  ('aaaaaaa1-aaaa-4aaa-8aaa-aaaaaaaaaa01'::uuid, '44444444-4444-4444-8444-444444444441'::uuid, 'Bike', '{"description":"A regular mechanical pedal bike. A simple machine!"}'::jsonb),
+  ('aaaaaaa1-aaaa-4aaa-8aaa-aaaaaaaaaa02'::uuid, '44444444-4444-4444-8444-444444444441'::uuid, 'E-Bike', '{"description":"A pedal assist bike with a maximumum of 250w motor","additionalInformation":"Electronic shifting does not count as an e-bike"}'::jsonb),
+  ('aaaaaaa1-aaaa-4aaa-8aaa-aaaaaaaaaa03'::uuid, '44444444-4444-4444-8444-444444444441'::uuid, 'Cargo', '{"description":"A heavy duty pedal bike with a storage space for luggage or other items"}'::jsonb),
+  ('aaaaaaa2-aaaa-4aaa-8aaa-aaaaaaaaaa01'::uuid, '44444444-4444-4444-8444-444444444442'::uuid, 'Bike', '{"description":"A regular mechanical pedal bike. A simple machine!"}'::jsonb),
+  ('aaaaaaa2-aaaa-4aaa-8aaa-aaaaaaaaaa02'::uuid, '44444444-4444-4444-8444-444444444442'::uuid, 'E-Bike', '{"description":"A pedal assist bike with a maximumum of 250w motor","additionalInformation":"Electronic shifting does not count as an e-bike"}'::jsonb),
+  ('aaaaaaa2-aaaa-4aaa-8aaa-aaaaaaaaaa03'::uuid, '44444444-4444-4444-8444-444444444442'::uuid, 'Cargo', '{"description":"A heavy duty pedal bike with a storage space for luggage or other items"}'::jsonb);
 
 insert into public.asset_service_status (id, tenant_id, service_name, metadata)
 values

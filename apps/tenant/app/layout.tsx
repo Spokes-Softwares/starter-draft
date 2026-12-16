@@ -36,11 +36,13 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={cn("h-full antialiased", kanit.variable)}
     >
-      <body className="min-h-full flex flex-col bg-linear-to-l from-primary to-background">
-        <SidebarProvider>
-          <TenantSidebar user={user} />
-          <AppShell>{children}</AppShell>
-        </SidebarProvider>
+      <body className="min-h-full flex flex-col ">
+        <div className="bg-linear-to-tl from-primary/30 to-background">
+          <SidebarProvider>
+            <TenantSidebar user={user} />
+            <AppShell>{children}</AppShell>
+          </SidebarProvider>
+        </div>
       </body>
     </html>
   );

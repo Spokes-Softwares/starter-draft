@@ -2,6 +2,7 @@ create table public.asset_types (
     id uuid unique primary key default gen_random_uuid(),
     tenant_id uuid not null references public.tenants (id) on delete cascade,
     asset_type text not null,
+    metadata jsonb,
     created_at timestamptz default now() not null
 );
 
