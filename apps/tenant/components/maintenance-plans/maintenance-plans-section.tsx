@@ -1,129 +1,92 @@
 "use client";
 
+import { deleteMaintenancePlan } from "@/actions/delete-maintenance-plan";
 import { TenantMaintenanceList } from "@repo/db/queries/get-actions/list-maintenance-plans";
-import { Button } from "@repo/ui/components/shadcn-ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-} from "@repo/ui/components/shadcn-ui/card";
-import AnimationFadeIn from "@repo/ui/shared/animations/fadein-animation";
-
-import { Heading } from "@repo/ui/components/shadcn-ui/heading";
-import { useState } from "react";
-import { maintenancePlanMetadataSchema } from "../forms/create-maintenance-plan-schema";
-import CreateMaintenancePlanDialog from "./create-maintenance-plan-dialog";
-import ManagePlanDropdown from "./manage-maintenance-plans-dropdown";
+import AssetDetailSection, {
+  AssetDetailCopy,
+} from "@repo/ui/components/asset-details-sections/asset-detail-section";
 import { EllipsisVertical } from "lucide-react";
+import CreateNewMaintenancePlanForm from "../forms/create-maintenance-plan-form";
+import { maintenancePlanMetadataSchema } from "../forms/create-maintenance-plan-schema";
+
+const maintenancePlanCopy: AssetDetailCopy = {
+  create: {
+    title: "Create a new plan",
+    description:
+      "Use this space to create a new maintenance plan which will be visible to all of your hubs",
+  },
+  edit: {
+    title: "Edit maintenance plan",
+    description:
+      "Update the details of this maintenance plan for all of your hubs.",
+  },
+  remove: {
+    title: "Are you sure you want to delete this plan?",
+    description:
+      "This is irreversible, once it is deleted you will not be able to get it back.",
+    fallbackError: "Unable to delete plan",
+  },
+  menu: {
+    label: "Manage Plan",
+    edit: "Edit Plan",
+    remove: "Delete Plan",
+  },
+};
+
+function getPlanMetadata(plan: TenantMaintenanceList) {
+  return maintenancePlanMetadataSchema.safeParse(plan.metadata).data;
+}
 
 export default function MaintenancePlanSection({
   maintenancePlans,
 }: {
   maintenancePlans: TenantMaintenanceList[];
 }) {
-  const [selectedPlanId, setSelectedPlanId] = useState(maintenancePlans[0]?.id);
-  const [isEditing, setIsEditing] = useState(false);
-
-  const resolvedPlan =
-    maintenancePlans.find((plan) => plan.id === selectedPlanId) ??
-    maintenancePlans[0];
-
-  const planDescription = maintenancePlanMetadataSchema.safeParse(
-    resolvedPlan?.metadata,
-  );
-
-  if (!planDescription.data) {
-    return "There has been an error retrieving the plan details, please refresh and try again";
-  }
-  const {
-    description,
-    parts,
-    timeToComplete,
-    estimatedCost,
-    rrp,
-    additionalInformation,
-  } = planDescription.data;
-
-  const descriptionInformation = [
-    { title: "Description", data: description },
-    { title: "Parts Needed", data: parts || "None" },
-    {
-      title: "Additional Information",
-      data: additionalInformation || "None",
-    },
-    {
-      title: "Estimated Time of completion",
-      data: timeToComplete || "None",
-    },
-    {
-      title: "Estimated Cost of Work",
-      data: estimatedCost || "None",
-    },
-    {
-      title: "RRP",
-      data: rrp || "None",
-    },
-  ];
-
   return (
-    <section>
-      <Card>
-        <CardHeader className="flex">
-          <div>
-            <Heading variant="h3">Your plans</Heading>
-            <CardDescription className="flex items-center">
-              Click on your below plan to check out the details. To edit the
-              plan, click the
-              <span>
-                <EllipsisVertical size={14} />
-              </span>
-              icon.
-            </CardDescription>
-          </div>
-          <CreateMaintenancePlanDialog
-            isEditing={isEditing}
-            setIsEditing={setIsEditing}
-            resolvedPlan={resolvedPlan}
-          />
-        </CardHeader>
-        <CardContent className="grid grid-cols-2 gap-4">
-          <div className="flex flex-col gap-4 border rounded-xl p-4 scroll-auto overflow-auto max-h-[400px]">
-            {maintenancePlans.map((plan, index) => {
-              const selectedPlanDescription =
-                maintenancePlanMetadataSchema.safeParse(plan.metadata);
-              return (
-                <AnimationFadeIn key={plan.id} delay={100 + index * 100}>
-                  <Button
-                    onClick={() => setSelectedPlanId(plan.id)}
-                    className="p-4 flex flex-col items-start h-fit w-full dark:hover:bg-muted-foreground/20 gap-0"
-                  >
-                    <p className="font-bold">{plan.maintenance_plan_name} </p>
-                    <p className="font-light">
-                      {selectedPlanDescription.data?.description}
-                    </p>
-                  </Button>
-                </AnimationFadeIn>
-              );
-            })}
-          </div>
-
-          {resolvedPlan && (
-            <div className="flex flex-col gap-2 border rounded-xl p-4 relative scroll-auto overflow-auto max-h-[400px]">
-              <ManagePlanDropdown
-                planId={resolvedPlan.id}
-                setIsEditing={setIsEditing}
-              />
-              {descriptionInformation.map((item) => (
-                <div className="grid" key={item.title}>
-                  <p className="text-lg underline">{item.title}</p>
-                  <p>{item.data}</p>
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </section>
+    <AssetDetailSection
+      heading="Your plans"
+      description={
+        <>
+          Click on your below plan to check out the details. To edit the plan,
+          click the
+          <span>
+            <EllipsisVertical size={14} />
+          </span>
+          icon.
+        </>
+      }
+      items={maintenancePlans}
+      emptyMessage="You have not created any maintenance plans yet. Click Create New to add your first one."
+      copy={maintenancePlanCopy}
+      renderItemTitle={(plan) => plan.maintenance_plan_name}
+      getItemDescription={(plan) => getPlanMetadata(plan)?.description}
+      getDetailRows={(plan) => {
+        const metadata = getPlanMetadata(plan);
+        return [
+          { title: "Description", data: metadata?.description || "None" },
+          { title: "Parts Needed", data: metadata?.parts || "None" },
+          {
+            title: "Additional Information",
+            data: metadata?.additionalInformation || "None",
+          },
+          {
+            title: "Estimated Time of completion",
+            data: metadata?.timeToComplete || "None",
+          },
+          {
+            title: "Estimated Cost of Work",
+            data: metadata?.estimatedCost || "None",
+          },
+          { title: "RRP", data: metadata?.rrp || "None" },
+        ];
+      }}
+      renderForm={({ selectedItem, ...formState }) => (
+        <CreateNewMaintenancePlanForm
+          {...formState}
+          resolvedPlan={selectedItem}
+        />
+      )}
+      onDelete={deleteMaintenancePlan}
+    />
   );
 }

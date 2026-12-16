@@ -45,6 +45,14 @@ export type NewStatusTypeFormValues = {
   };
 };
 
+export type NewAssetTypeFormValues = {
+  name: string;
+  metadata: {
+    description: string;
+    additionalInformation?: string | undefined;
+  };
+};
+
 export type HubOnboardInput = {
   tenantId: string;
   hubDisplayName: string;

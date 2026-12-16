@@ -43,7 +43,7 @@ export default function AnimationFadeIn({
   return (
     <div
       ref={ref}
-      className={cn(className, `opacity-0${isVisible ? "animate-fadein" : ""}`)}
+      className={cn(className, `opacity-0 ${isVisible ? "animate-fadein" : ""}`)}
       style={isVisible ? { animationDelay: `${delay}ms` } : undefined}
     >
       {children}
