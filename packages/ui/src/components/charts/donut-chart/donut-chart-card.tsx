@@ -10,6 +10,7 @@ import {
   ChartTooltipContent,
 } from "../../shadcn-ui/chart";
 import ChartFooter from "../chart-footer";
+import { cn } from "../../../lib/utils";
 
 export function DonutChartCard({
   heading,
@@ -19,17 +20,18 @@ export function DonutChartCard({
   chartConfig,
   showLegend,
   footer,
+  className
 }: DonutChartProps) {
   function ChartLegend() {
     return (
       <div className="grid grid-cols-2 mx-auto">
         {chartData.map((slice) => (
-          <div key={slice.status} className="flex items-center gap-1.5 px-4">
+          <div key={slice.status} className="flex items-center gap-1.5 px-4 mx-auto">
             <div
               className="h-2 w-2 shrink-0 rounded-[2px]"
               style={{ backgroundColor: slice.fill }}
             />
-            <span>{chartConfig[slice.status]?.label ?? slice.status}</span>
+            <span className="capitalize">{chartConfig[slice.status]?.label ?? slice.status}</span>
           </div>
         ))}
       </div>
@@ -37,7 +39,7 @@ export function DonutChartCard({
   }
 
   return (
-    <Card className="flex flex-col">
+    <Card className={cn(className, 'flex flex-col')}>
       {heading && <ChartHeader heading={heading} />}
       <CardContent className="flex-1 pb-0">
         <ChartContainer
@@ -95,7 +97,7 @@ export function DonutChartCard({
           </PieChart>
         </ChartContainer>
       </CardContent>
-      <CardFooter className="grid gap-4">
+      <CardFooter className="grid gap-4 ">
         {showLegend && <ChartLegend />}
         {footer && <ChartFooter footer={footer} />}
       </CardFooter>

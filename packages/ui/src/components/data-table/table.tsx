@@ -70,7 +70,7 @@ export default function DataTable<TData extends RowData>({
           placeholder={filter.placeholder}
         />
       ) : null}
-      <div className="overflow-hidden rounded-md border border-secondary-foreground/50 dark:border-border">
+      <div className="overflow-hidden rounded-md border border-secondary-foreground/50 dark:border-border bg-sidebar">
         <Table>
           <TableHeader className="bg-secondary-foreground/50 dark:bg-secondary [&_th]:text-background dark:[&_th]:text-foreground border-b-secondary-foreground/50">
             {table.getHeaderGroups().map((headerGroup) => (

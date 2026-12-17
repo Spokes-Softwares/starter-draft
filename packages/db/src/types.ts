@@ -574,6 +574,23 @@ export type Database = {
         Args: { primary_hub_id: string; primary_rows: Json }
         Returns: undefined
       }
+      tenant_asset_status_trend: {
+        Args: {
+          p_asset_type?: string
+          p_bucket: string
+          p_hub_id?: string
+          p_points: number
+          p_tenant_id: string
+        }
+        Returns: {
+          asset_count: number
+          bucket: string
+          hub_id: string
+          hub_name: string
+          service_name: string
+          status_id: string
+        }[]
+      }
       tenant_hub_monthly_in_service_counts: {
         Args: { p_months?: number; p_tenant_id: string }
         Returns: {

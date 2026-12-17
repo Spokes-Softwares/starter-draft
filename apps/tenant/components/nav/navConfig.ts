@@ -52,7 +52,7 @@ export const tenantSidebarMenuItems: {
             href: "/maintenance-plans",
           },
           {
-            label: "Asset Status Types",
+            label: "Maintenance Status",
             href: "/status-types",
           },
         ],

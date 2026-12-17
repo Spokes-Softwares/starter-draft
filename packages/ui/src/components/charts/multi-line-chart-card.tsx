@@ -28,7 +28,7 @@ export function ChartLineMultiple({
   return (
     <Card className={cn(className)}>
       {heading && <ChartHeader heading={heading} />}
-      <CardContent>
+      <CardContent className="my-auto">
         <ChartContainer
           config={chartConfig}
           className="aspect-auto h-[220px] w-full"
@@ -50,7 +50,7 @@ export function ChartLineMultiple({
               tickFormatter={tickFormatter}
             />
             <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-            <ChartLegend content={<ChartLegendContent />} />
+            <ChartLegend content={<ChartLegendContent className="capitalize"/>} />
             {lines.map((key) => (
               <Line
                 key={key}

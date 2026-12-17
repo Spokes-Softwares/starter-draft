@@ -32,8 +32,10 @@ export type Asset = {
   created_at: string;
   reference_tag: string | null;
   asset_type: string;
+  asset_type_name: string;
   hub_id: string;
   service_status: string;
+  service_status_metadata: Json | null;
   id: string;
   tenant_hubs: {
     display_name: string;

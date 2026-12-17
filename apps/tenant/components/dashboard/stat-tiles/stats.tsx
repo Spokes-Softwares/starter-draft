@@ -41,6 +41,7 @@ export default function TenantDashboardStats({
     <section className="grid gap-4">
       <div className="grid grid-cols-2 px-20 gap-10">
         <ChartRadar
+        className="bg-sidebar"
           heading={{
             title: "Asset to hub spread",
             description: "See the spread of assets between all of your hubs",
@@ -50,6 +51,7 @@ export default function TenantDashboardStats({
           showLegend={true}
         />
         <DonutChartCard
+        className="bg-sidebar"
           heading={{
             title: "Assets per service state",
             description: "View how many assets are in each state of service",
@@ -66,7 +68,7 @@ export default function TenantDashboardStats({
         />
       </div>
       <ChartLineMultiple
-        className="w-full"
+        className="w-full bg-sidebar"
         heading={{
           title: "In service assets",
           description:
