@@ -42,8 +42,6 @@ export default function UserProfileForm({
 
     const result = await handleUserProfileForm(values);
 
-    console.log(result, '<<< result')
-
     reset({
       ...values,
       password: "",

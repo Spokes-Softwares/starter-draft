@@ -17,12 +17,9 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 export type UserProfileFooterType = {
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
   avatarUrl?: string;
-  phone?: string;
-  displayName?: string;
 };
 
 export type UserProfileItemType = {
@@ -64,7 +61,7 @@ export const UserProfileFooter = ({
 };
 
 const UserProfile = ({ user }: { user: UserProfileFooterType }) => {
-  const initials = user.firstName.slice(0, 2).toUpperCase();
+  const initials = user.name.slice(0, 2).toUpperCase();
 
   return (
     <div className="flex w-full items-center gap-2">
@@ -73,7 +70,7 @@ const UserProfile = ({ user }: { user: UserProfileFooterType }) => {
         <AvatarFallback>{initials}</AvatarFallback>
       </Avatar>
       <div className="flex flex-col items-start">
-        <span>{user.firstName}</span>
+        <span>{user.name}</span>
         <span>{user.email}</span>
       </div>
       <ChevronsUpDown className="ml-auto" />

@@ -9,13 +9,12 @@ import {
 import type { Database } from "../../types";
 
 export type CurrentUserProfile = {
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
   avatarUrl?: string;
   phone?: string;
   displayName?: string;
-  userId: string;
+  tenantId: string | null;
 };
 
 export default async function getCurrentUserProfile(
@@ -33,20 +32,19 @@ export default async function getCurrentUserProfile(
     redirect(authUrl);
   }
 
-  const { data: userDetails } = await client
-    .from("profiles")
-    .select("id")
-    .eq("id", user.id)
-    .single()
+  const { data: tenantDetails } = await client
+    .from("tenant_users")
+    .select("tenant_id")
+    .eq("user_id", user.id)
+    .maybeSingle()
     .throwOnError();
 
   return {
-    firstName: user.user_metadata?.first_name ?? user?.email ?? "User",
-    lastName: user.user_metadata?.last_name ?? user?.email ?? "User",
+    name: user.user_metadata?.first_name ?? user?.email ?? "User",
     email: user.email ?? "",
     avatarUrl: user.user_metadata?.avatar_url,
     phone: user.phone ?? "",
     displayName: user.user_metadata.displayName ?? "",
-    userId: userDetails?.id,
+    tenantId: tenantDetails?.tenant_id ?? null,
   };
 }
