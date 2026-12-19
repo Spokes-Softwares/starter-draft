@@ -1,6 +1,5 @@
 import { SupabaseClient } from "@supabase/supabase-js";
 import { Database } from "../types";
-import { createAdminClient } from "../admin";
 
 type UserProfileFormInput = {
   firstName: string;
@@ -21,22 +20,17 @@ export default async function updateUserProfileAction(
   values: UserProfileFormInput,
   userId: string,
 ): Promise<UserProfileFormResult> {
-  const supabaseAdmin = createAdminClient();
-
-  const { data: authData, error: authError } =
-    await supabaseAdmin.auth.updateUser({
+  if (values.password) {
+    const { data: authData, error: authError } = await client.auth.updateUser({
       password: values.password,
     });
 
-  if (authError || !authData.user) {
-    return {
-      error: "Unable to update user's profile details",
-    };
+    if (authError || !authData.user) {
+      return {
+        error: "Unable to update user's profile details",
+      };
+    }
   }
-
-  // ^^^^ this is an issue
-
-
 
   const { data: profile, error: profileTableError } = await client
     .from("profiles")

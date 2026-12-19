@@ -9,6 +9,9 @@ import {
 import type { Database } from "../../types";
 
 export type CurrentUserProfile = {
+  firstName: string;
+  lastName: string;
+  userId: string;
   name: string;
   email: string;
   avatarUrl?: string;
@@ -39,8 +42,18 @@ export default async function getCurrentUserProfile(
     .maybeSingle()
     .throwOnError();
 
+  const { data: profileDetails } = await client
+    .from("profiles")
+    .select("first_name, last_name")
+    .eq("id", user.id)
+    .maybeSingle()
+    .throwOnError();
+
   return {
-    name: user.user_metadata?.first_name ?? user?.email ?? "User",
+    firstName: profileDetails?.first_name ?? "User",
+    lastName: profileDetails?.last_name ?? "User",
+    userId: user.id,
+    name: profileDetails?.first_name ?? "User",
     email: user.email ?? "",
     avatarUrl: user.user_metadata?.avatar_url,
     phone: user.phone ?? "",
