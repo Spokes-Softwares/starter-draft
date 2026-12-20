@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@repo/ui/lib/utils";
-import { AppShell } from "@repo/ui/shared/layouts/appShell";
 import { SidebarProvider } from "@repo/ui/components/shadcn-ui/sidebar";
 import { HubsSidebar } from "./components/nav/hubs-sidebar";
 import getCurrentUserProfile from "@repo/db/queries/user/get-current-user-profile";
 import { createSupabaseServerClient } from "@repo/db/server";
+import { HubsAppShell } from "./components/nav/hubs-app-shell";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -45,10 +45,11 @@ export default async function RootLayout({
         inter.variable,
       )}
     >
+      <meta name="apple-mobile-web-app-title" content="Spokes" />
       <body className="min-h-full flex flex-col bg-linear-to-l from-primary to-background">
         <SidebarProvider>
           <HubsSidebar user={user} />
-          <AppShell>{children}</AppShell>
+          <HubsAppShell>{children}</HubsAppShell>
         </SidebarProvider>
       </body>
     </html>

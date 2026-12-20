@@ -1,6 +1,16 @@
 import { SidebarMenuItemType } from "@repo/ui/components/composites-ui/sidebar";
 import { Bot, House, LucideBlocks } from "lucide-react";
 
+/* 
+Hubs should have: 
+- A dashboard page
+- A maintenance page
+- An order parts page
+- An assets page
+- A settings page
+
+*/
+
 export const hubsSidebarMenuItems: {
   title: string;
   items: SidebarMenuItemType[];
@@ -8,22 +18,23 @@ export const hubsSidebarMenuItems: {
   {
     title: "Overviews",
     items: [
-      { icon: LucideBlocks, label: "Dashboard", href: "/dashboard" },
+      { label: "Dashboard", href: "/dashboard" },
       {
         icon: House,
-        label: "Hubs",
-        dropDownItems: [
-          { label: "Overview", href: "/hub/overview" },
-          { label: "Invite", href: "/hub/invite" },
-        ],
+        label: "Maintenance",
+        href: "/maintenance",
       },
       {
-        icon: Bot,
         label: "Assets",
-        dropDownItems: [
-          { label: "Overview", href: "/assets" },
-          { label: "Invite", href: "/assets/invite" },
-        ],
+        href: "/assets",
+      },
+      {
+        label: "Order parts",
+        href: "/order-parts",
+      },
+      {
+        label: "Settings",
+        href: "/settings",
       },
     ],
   },

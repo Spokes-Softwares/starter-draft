@@ -60,6 +60,8 @@ catalog:
   '@supabase/server': ^1.9.2
   papaparse: ^5.7.1
   '@types/papaparse': ^5.5.2
+  web-push: ^4.0.0
+  '@types/web-push': ^3.6.4
 
 catalogMode: prefer
 

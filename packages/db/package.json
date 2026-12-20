@@ -11,6 +11,7 @@
     "./resolve-account": "./src/resolve-account.ts",
     "./actions/*": "./src/actions/*.ts",
     "./queries/*": "./src/queries/*.ts"
+    
   },
   "scripts": {
     "dev": "supabase start",

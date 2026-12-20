@@ -15,6 +15,7 @@ export type CurrentUserProfile = {
   phone?: string;
   displayName?: string;
   tenantId: string | null;
+  id: string
 };
 
 export default async function getCurrentUserProfile(
@@ -40,6 +41,7 @@ export default async function getCurrentUserProfile(
     .throwOnError();
 
   return {
+    id: user.id,
     name: user.user_metadata?.first_name ?? user?.email ?? "User",
     email: user.email ?? "",
     avatarUrl: user.user_metadata?.avatar_url,

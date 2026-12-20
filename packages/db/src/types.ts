@@ -404,8 +404,8 @@ export type Database = {
           first_name: string
           id: string
           is_operator: boolean
+          last_login_as_app: string | null
           last_name: string
-          updated_at: string
         }
         Insert: {
           created_at?: string
@@ -413,8 +413,8 @@ export type Database = {
           first_name: string
           id: string
           is_operator?: boolean
+          last_login_as_app?: string | null
           last_name: string
-          updated_at?: string
         }
         Update: {
           created_at?: string
@@ -422,8 +422,8 @@ export type Database = {
           first_name?: string
           id?: string
           is_operator?: boolean
+          last_login_as_app?: string | null
           last_name?: string
-          updated_at?: string
         }
         Relationships: []
       }

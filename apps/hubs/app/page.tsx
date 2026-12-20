@@ -1,5 +1,9 @@
-import { redirect } from "next/navigation";
+import { InstallToHomescreenPrompt } from "./components/install-to-homescreen/prompt";
 
-export default function tenantLandingPage() {
-  return redirect("/dashboard");
+function LandingPageContent() {
+  return <InstallToHomescreenPrompt />;
+}
+
+export default async function Page() {
+  return <LandingPageContent />;
 }

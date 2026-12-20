@@ -48,6 +48,7 @@
     "next-themes": "catalog:",
     "papaparse": "catalog:",
     "react-hook-form": "catalog:",
+    "web-push": "catalog:",
     "zod": "catalog:"
   },
   "packageManager": "pnpm@12.6.0"
