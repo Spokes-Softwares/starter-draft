@@ -16,7 +16,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { userProfileSchema, UserProfileValues } from "./user-profile-schema";
 import { Field, FieldLabel } from "@repo/ui/components/shadcn-ui/field";
 import { Alert, AlertTitle } from "@repo/ui/components/shadcn-ui/alert";
-import handleUserProfileForm from "@/actions/handle-user-profile-form";
+import handleUserProfileFormAction from "@/actions/handle-user-profile-form";
+import { useState } from "react";
 
 export default function UserProfileForm({
   user,
@@ -38,15 +39,35 @@ export default function UserProfileForm({
     },
   });
 
-  async function handleUserProfileSubmission(values: UserProfileValues) {
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState(false);
 
-    const result = await handleUserProfileForm(values);
+  async function handleUserProfileSubmission(values: UserProfileValues) {
+    setSuccess(false);
+    setError(false);
+
+    const parsedValues = userProfileSchema.safeParse(values);
+
+    if (!parsedValues.success) {
+      return {
+        error:
+          parsedValues.error.issues[0]?.message ?? "Invalid inputs received",
+      };
+    }
+
+    const result = await handleUserProfileFormAction(values);
+
+    if (result.error) {
+      setError(true);
+      return;
+    }
 
     reset({
       ...values,
       password: "",
       confirmPassword: "",
     });
+    setSuccess(true);
   }
 
   return (
@@ -56,6 +77,21 @@ export default function UserProfileForm({
     >
       <PersonalInformation register={register} errors={errors} />
       <ChangePassword register={register} errors={errors} />
+      {success && (
+        <Alert>
+          <InfoIcon />
+          <AlertTitle>You have successfully updated your details</AlertTitle>
+        </Alert>
+      )}
+      {error && (
+        <Alert
+          variant="destructive"
+          className="bg-destructive/10 border-destructive/20"
+        >
+          <InfoIcon />
+          <AlertTitle>There was an error</AlertTitle>
+        </Alert>
+      )}
       <div className="flex gap-2 justify-end">
         <Button
           variant="outline"

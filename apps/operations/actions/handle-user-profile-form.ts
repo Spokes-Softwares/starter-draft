@@ -4,7 +4,6 @@ import {
   userProfileSchema,
   UserProfileValues,
 } from "@/components/forms/user-profile-schema";
-import signOutAction from "@repo/db/actions/sign-out-action";
 import updateUserProfileAction, {
   UserProfileFormResult,
 } from "@repo/db/actions/update-user-profile-action";
@@ -12,7 +11,7 @@ import getCurrentUserProfile from "@repo/db/queries/user/get-current-user-profil
 import { createSupabaseServerClient } from "@repo/db/server";
 import { revalidatePath } from "next/cache";
 
-export default async function handleUserProfileForm(
+export default async function handleUserProfileFormAction(
   values: UserProfileValues,
 ): Promise<UserProfileFormResult> {
   const parsedValues = userProfileSchema.safeParse(values); // Checking the values match the zod schema
@@ -30,14 +29,14 @@ export default async function handleUserProfileForm(
 
   const { userId } = user;
 
-  if (!userId || userId == null) {
-    signOutAction();
-  }
-
-  const result = await updateUserProfileAction(client, values, userId);
+  const result = await updateUserProfileAction(
+    client,
+    parsedValues.data,
+    userId,
+  );
 
   if (result.data) {
-    revalidatePath(`/operations/profile`);
+    revalidatePath(`/profile`);
   }
 
   return result;
