@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   basePath: "/hubs",
-  transpilePackages: ["@repo/ui", "@repo/db"],
+  transpilePackages: ["@repo/ui", "@repo/db", "@repo/validation"],
   async redirects() {
     return [
       {

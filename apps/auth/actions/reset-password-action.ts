@@ -3,7 +3,7 @@
 import {
   resetPasswordFormSchema,
   ResetPasswordValues,
-} from "@/components/forms/schemas/auth-schemas";
+} from "@repo/validation/schemas";
 import { createSupabaseServerClient } from "@repo/db/server";
 
 export default async function resetPasswordAction(values: ResetPasswordValues) {

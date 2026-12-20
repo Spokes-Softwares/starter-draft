@@ -13,7 +13,7 @@ import {
 import { Input } from "@repo/ui/components/shadcn-ui/input";
 import { Field, FieldLabel } from "@repo/ui/components/shadcn-ui/field";
 import Link from "next/link";
-import { loginFormSchema, LoginFormValues } from "../schemas/auth-schemas";
+import { loginFormSchema, LoginFormValues } from "@repo/validation/schemas";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorHandling } from "@/components/errors/error";

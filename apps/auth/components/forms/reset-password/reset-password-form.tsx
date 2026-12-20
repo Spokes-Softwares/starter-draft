@@ -21,7 +21,7 @@ import { useForm } from "react-hook-form";
 import {
   resetPasswordFormSchema,
   ResetPasswordValues,
-} from "../schemas/auth-schemas";
+} from "@repo/validation/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 export default function ResetPasswordForm() {

@@ -14,6 +14,7 @@
     "@repo/ui": "workspace:*",
     "@tanstack/react-table": "catalog:",
     "@repo/db": "workspace:*",
+    "@repo/validation": "workspace:*",
     "@hookform/resolvers": "catalog:",
     "next": "catalog:",
     "react": "catalog:",

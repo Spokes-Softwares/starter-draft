@@ -24,7 +24,7 @@ import {
 import { InfoIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { emailFormSchema, EmailFormValues } from "../schemas/auth-schemas";
+import { emailFormSchema, EmailFormValues } from "@repo/validation/schemas";
 
 export default function ForgotPasswordForm() {
   const [loading, setLoading] = useState(false);
