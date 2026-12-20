@@ -1,7 +1,11 @@
 import { describe, expect, test } from "vitest";
 import {
+  HUB_EIGHT_ID,
+  HUB_FIVE_ID,
   HUB_FOUR_ID,
   HUB_ONE_ID,
+  HUB_SEVEN_ID,
+  HUB_SIX_ID,
   HUB_THREE_ID,
   HUB_TWO_ID,
   HUB_USER_EMAIL,
@@ -38,11 +42,15 @@ describe("listAllHubs", () => {
         HUB_TWO_ID,
         HUB_THREE_ID,
         HUB_FOUR_ID,
+        HUB_FIVE_ID,
+        HUB_SIX_ID,
+        HUB_SEVEN_ID,
+        HUB_EIGHT_ID,
       ]),
     );
 
     const hubOne = hubs.find((hub) => hub.id === HUB_ONE_ID);
-    const hubThree = hubs.find((hub) => hub.id === HUB_THREE_ID);
+    const hubSeven = hubs.find((hub) => hub.id === HUB_SEVEN_ID);
 
     expect(hubOne).toMatchObject({
       display_name: "Hub One",
@@ -52,8 +60,8 @@ describe("listAllHubs", () => {
         display_name: "Tenant One",
       },
     });
-    expect(hubThree).toMatchObject({
-      display_name: "Hub Three",
+    expect(hubSeven).toMatchObject({
+      display_name: "Hub Seven",
       tenant_id: TENANT_TWO_ID,
       tenants: {
         company_name: "Tenant two",
@@ -63,20 +71,24 @@ describe("listAllHubs", () => {
     expect(hubOne?.assets[0]?.count).toBe(
       await assetCountForHub(client, HUB_ONE_ID),
     );
-    expect(hubThree?.assets[0]?.count).toBe(
-      await assetCountForHub(client, HUB_THREE_ID),
+    expect(hubSeven?.assets[0]?.count).toBe(
+      await assetCountForHub(client, HUB_SEVEN_ID),
     );
   });
 
-  test("02 - tenant sees Hub One and Hub Two only", async () => {
+  test("02 - tenant sees Hub One–Six only", async () => {
     const client = await signedInClient(TENANT_EMAIL);
     const hubs = await listAllHubs(client);
     const ids = hubs.map((hub) => hub.id);
 
     expect(ids).toContain(HUB_ONE_ID);
     expect(ids).toContain(HUB_TWO_ID);
-    expect(ids).not.toContain(HUB_THREE_ID);
-    expect(ids).not.toContain(HUB_FOUR_ID);
+    expect(ids).toContain(HUB_THREE_ID);
+    expect(ids).toContain(HUB_FOUR_ID);
+    expect(ids).toContain(HUB_FIVE_ID);
+    expect(ids).toContain(HUB_SIX_ID);
+    expect(ids).not.toContain(HUB_SEVEN_ID);
+    expect(ids).not.toContain(HUB_EIGHT_ID);
 
     const hubOne = hubs.find((hub) => hub.id === HUB_ONE_ID);
     expect(hubOne?.tenants).toEqual({

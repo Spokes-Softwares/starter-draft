@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import {
   HUB_ONE_ID,
-  HUB_THREE_ID,
+  HUB_SEVEN_ID,
   TENANT_EMAIL,
   TENANT_ONE_ID,
   TENANT_TWO_ID,
@@ -82,7 +82,7 @@ describe("tenant portal", () => {
   });
 
   describe("tenant_hubs", () => {
-    test("04 - tenant sees Hub One but not Hub Three", async () => {
+    test("04 - tenant sees Hub One but not Hub Seven", async () => {
       const supabase = createTestClient();
       await signInAs(supabase, TENANT_EMAIL);
 
@@ -96,7 +96,7 @@ describe("tenant portal", () => {
       const { data: other } = await supabase
         .from("tenant_hubs")
         .select("id")
-        .eq("id", HUB_THREE_ID)
+        .eq("id", HUB_SEVEN_ID)
         .maybeSingle();
       expect(other).toBeNull();
     });
@@ -137,14 +137,14 @@ describe("tenant portal", () => {
   });
 
   describe("hub_users", () => {
-    test("07 - tenant cannot read Hub Three memberships", async () => {
+    test("07 - tenant cannot read Hub Seven memberships", async () => {
       const supabase = createTestClient();
       await signInAs(supabase, TENANT_EMAIL);
 
       const { data } = await supabase
         .from("hub_users")
         .select("id")
-        .eq("hub_id", HUB_THREE_ID);
+        .eq("hub_id", HUB_SEVEN_ID);
 
       expect(data).toEqual([]);
     });

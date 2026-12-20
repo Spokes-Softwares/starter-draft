@@ -32,9 +32,7 @@ export default function DataTableRowActions({
           <DropdownMenuGroup>
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
             <DropdownMenuItem
-              render={
-                <Link href={`/tenants/${row.original.id}`}>View Tenant </Link>
-              }
+              render={<Link href={`/hubs/${row.original.id}`}>View Hub </Link>}
             />
           </DropdownMenuGroup>
         </DropdownMenuContent>

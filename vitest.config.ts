@@ -15,6 +15,7 @@ const colocatedIntegrationTests: Partial<
     "packages/db/src/queries/get-actions/**/*.integration.test.ts",
     "apps/operations/actions/**/*.integration.test.ts",
   ],
+  tenant: ["apps/tenant/actions/**/*.integration.test.ts"],
 };
 
 export default defineConfig(({ mode }) => {
@@ -37,10 +38,10 @@ export default defineConfig(({ mode }) => {
         ...appIntegrationDirs.map((app) => ({
           extends: true as const,
           resolve:
-            app === "operations"
+            app === "operations" || app === "tenant"
               ? {
                   alias: {
-                    "@": path.resolve(__dirname, "apps/operations"),
+                    "@": path.resolve(__dirname, `apps/${app}`),
                   },
                 }
               : undefined,

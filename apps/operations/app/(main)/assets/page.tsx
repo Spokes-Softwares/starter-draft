@@ -35,6 +35,15 @@ function AssetsPageContent({ tenants }: { tenants: tenantGroups }) {
   return (
     <div className="grid grid-cols-3 gap-4">
       {tenants.map(([tenantId, rows]) => {
+        const chartData = rows.flatMap((row) => {
+          if (row.asset_count == null || row.service_status == null) return [];
+          return [
+            {
+              asset_count: row.asset_count,
+              service_status: row.service_status,
+            },
+          ];
+        });
         const companyName = rows[0]?.company_name ?? "";
         const title = rows[0]?.display_name ?? companyName;
 
@@ -43,7 +52,7 @@ function AssetsPageContent({ tenants }: { tenants: tenantGroups }) {
             key={tenantId}
             title={title}
             description={companyName}
-            counts={rows}
+            counts={chartData}
           />
         );
       })}

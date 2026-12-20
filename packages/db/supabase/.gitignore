@@ -7,6 +7,5 @@
 .env.local
 .env.*.local
 
-#Seed
-assets-seed.sql
-maintenance-seed.sql
+# Optional volume generator output (not part of db reset)
+*.volume.sql

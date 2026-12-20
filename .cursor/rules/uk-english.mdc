@@ -1,0 +1,24 @@
+---
+alwaysApply: true
+---
+---
+description: Use UK English spelling across code, UI copy, comments, and responses
+alwaysApply: true
+---
+
+# UK English
+
+Always use UK English spelling in identifiers, types, schemas, database/seed keys, UI copy, comments, and assistant responses.
+
+## Examples
+
+- `colour` (not `color`)
+- `authorised` / `authorisation` (not `authorized` / `authorization`)
+- `organisation` (not `organization`)
+- `behaviour` (not `behavior`)
+- `centre` (not `center`)
+- `cancelled` (not `canceled`)
+
+## Exceptions
+
+Do not alter spelling required by external APIs, CSS properties, Tailwind classes, or third-party libraries (e.g. `backgroundColor`, `text-color`, `aria-label`).

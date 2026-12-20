@@ -11,7 +11,6 @@ import {
 } from "@repo/db/resolve-account";
 import { createSupabaseServerClient } from "@repo/db/server";
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 
 export async function signIn(data: LoginFormValues) {
   const parsed = loginFormSchema.safeParse(data);
@@ -51,5 +50,5 @@ export async function signIn(data: LoginFormValues) {
     return { error: "This account is not assigned to a portal" };
   }
 
-  redirect(destination);
+  return { redirectTo: destination };
 }

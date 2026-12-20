@@ -16,8 +16,6 @@ function countForStatus(counts: TenantAssetServiceCount[], status: string) {
 export default function TenantAssetsTabContent({
   assets,
   serviceCounts,
-  tenantName,
-  companyName,
   assetTypes,
 }: {
   assets: Asset[];
@@ -30,6 +28,16 @@ export default function TenantAssetsTabContent({
     (sum, row) => sum + (row.asset_count ?? 0),
     0,
   );
+
+  const serviceChartData = serviceCounts.flatMap((row) => {
+    if (row.asset_count == null || row.service_status == null) return [];
+    return [
+      {
+        asset_count: row.asset_count,
+        service_status: row.service_status,
+      },
+    ];
+  });
 
   return (
     <section className="grid gap-6">
@@ -51,7 +59,7 @@ export default function TenantAssetsTabContent({
         <AssetServiceChart
           title="Service Status"
           description="A total count of the states of service across all assets"
-          counts={serviceCounts}
+          counts={serviceChartData}
         />
         <StatTile title="Chart here - ??" data="Phase 2" />
       </div>

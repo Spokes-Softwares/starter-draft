@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
   HUB_ONE_ID,
-  HUB_THREE_ID,
+  HUB_SEVEN_ID,
   HUB_TWO_ID,
   HUB_USER_EMAIL,
   OPERATOR_EMAIL,
@@ -26,13 +26,13 @@ describe("getSingleHubDetails", () => {
     expect(hub?.created_at).toEqual(expect.any(String));
   });
 
-  test("02 - operator can read Hub Three", async () => {
+  test("02 - operator can read Hub Seven", async () => {
     const client = await signedInClient(OPERATOR_EMAIL);
-    const hub = await getSingleHubDetails(client, HUB_THREE_ID);
+    const hub = await getSingleHubDetails(client, HUB_SEVEN_ID);
 
     expect(hub).toMatchObject({
-      id: HUB_THREE_ID,
-      display_name: "Hub Three",
+      id: HUB_SEVEN_ID,
+      display_name: "Hub Seven",
       tenant_id: TENANT_TWO_ID,
     });
   });
@@ -48,10 +48,10 @@ describe("getSingleHubDetails", () => {
     });
   });
 
-  test("04 - tenant cannot read Hub Three", async () => {
+  test("04 - tenant cannot read Hub Seven", async () => {
     const client = await signedInClient(TENANT_EMAIL);
 
-    await expect(getSingleHubDetails(client, HUB_THREE_ID)).rejects.toThrow();
+    await expect(getSingleHubDetails(client, HUB_SEVEN_ID)).rejects.toThrow();
   });
 
   test("05 - hub user can read Hub One", async () => {

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import {
   HUB_ONE_ID,
-  HUB_THREE_ID,
+  HUB_SEVEN_ID,
   HUB_TWO_ID,
   HUB_USER_EMAIL,
   OPERATOR_EMAIL,
@@ -42,10 +42,10 @@ async function insertAsset(
 
 describe("ListAssetsForHub", () => {
   test("01 - operator listing Hub One sees its assets newest first and cannot view a Tenant Two asset", async () => {
-    const hubThreeAssetId = await insertAsset(
-      HUB_THREE_ID,
+    const hubSevenAssetId = await insertAsset(
+      HUB_SEVEN_ID,
       TENANT_TWO_ID,
-      "Vitest Hub Three Asset",
+      "Vitest Hub Seven Asset",
       "2099-01-02T00:00:00.000Z",
     );
     const olderHubOneAssetId = await insertAsset(
@@ -71,14 +71,14 @@ describe("ListAssetsForHub", () => {
       reference_tag: "Vitest Newer Hub One Asset",
     });
     expect(olderIndex).toBeGreaterThan(0);
-    expect(ids).not.toContain(hubThreeAssetId);
+    expect(ids).not.toContain(hubSevenAssetId);
   });
 
   test("02 - Tenant One can view Hub One assets and cannot view Tenant Two assets", async () => {
-    const hubThreeAssetId = await insertAsset(
-      HUB_THREE_ID,
+    const hubSevenAssetId = await insertAsset(
+      HUB_SEVEN_ID,
       TENANT_TWO_ID,
-      "Vitest Hub Three Asset",
+      "Vitest Hub Seven Asset",
       "2099-01-02T00:00:00.000Z",
     );
     const hubOneAssetId = await insertAsset(
@@ -90,12 +90,12 @@ describe("ListAssetsForHub", () => {
 
     const client = await signedInClient(TENANT_EMAIL);
     const ownAssets = await ListAssetsForHub(client, HUB_ONE_ID);
-    const otherAssets = await ListAssetsForHub(client, HUB_THREE_ID);
+    const otherAssets = await ListAssetsForHub(client, HUB_SEVEN_ID);
 
     expect(ownAssets.map((asset) => asset.id)).toContain(hubOneAssetId);
     expect(ownAssets[0]?.id).toBe(hubOneAssetId);
     expect(otherAssets).toEqual([]);
-    expect(ownAssets.map((asset) => asset.id)).not.toContain(hubThreeAssetId);
+    expect(ownAssets.map((asset) => asset.id)).not.toContain(hubSevenAssetId);
   });
 
   test("03 - hub user can view Hub One assets and cannot view Hub Two assets", async () => {

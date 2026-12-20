@@ -47,9 +47,9 @@ export type LatestMaintenanceRecord = {
   created_by: string;
   metadata: Json | null;
   parts: string[] | null;
-  service_type: string;
-  service_types: {
-    type_name: string;
+  maintenance_plan: string;
+  asset_maintenance_plan: {
+    maintenance_plan_name: string;
   };
 };
 
@@ -64,3 +64,8 @@ export type AssetDetails = {
   };
   latest_maintenance_record: LatestMaintenanceRecord | null;
 };
+export type AssetServiceStatus = {
+  id: string;
+};
+
+export type AssetServiceStatusList = Tables<"asset_service_status">;

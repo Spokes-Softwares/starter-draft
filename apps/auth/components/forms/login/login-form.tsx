@@ -39,6 +39,12 @@ export default function LoginForm() {
     setError(null);
 
     const result = await signIn(values);
+
+    if (result?.redirectTo) {
+      window.location.assign(result.redirectTo);
+      return;
+    }
+
     setLoading(false);
 
     if (result?.error) setError(result.error);

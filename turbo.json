@@ -10,6 +10,7 @@
     "TENANT_URL",
     "HUB_URL",
     "AUTH_URL",
+    "VERCEL",
     "CI"
   ],
   "tasks": {
