@@ -6,7 +6,7 @@ import { SidebarProvider } from "@repo/ui/components/shadcn-ui/sidebar";
 import { HubsSidebar } from "./components/nav/hubs-sidebar";
 import getCurrentUserProfile from "@repo/db/queries/user/get-current-user-profile";
 import { createSupabaseServerClient } from "@repo/db/server";
-import { HubsAppShell } from "./components/nav/hubs-app-shell";
+import { AppShell } from "@repo/ui/shared/layouts/appShell";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -49,7 +49,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-linear-to-l from-primary to-background">
         <SidebarProvider>
           <HubsSidebar user={user} />
-          <HubsAppShell>{children}</HubsAppShell>
+          <AppShell withSidebarTrigger>{children}</AppShell>
         </SidebarProvider>
       </body>
     </html>

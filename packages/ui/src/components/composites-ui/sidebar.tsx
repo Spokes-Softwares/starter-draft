@@ -16,6 +16,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  useSidebar,
 } from "../shadcn-ui/sidebar";
 import { Separator } from "../shadcn-ui/separator";
 import { Heading } from "../shadcn-ui/heading";
@@ -57,6 +58,7 @@ function NavCollapsibleItem({
     isActivePath(pathname, sub.href),
   );
   const [open, setOpen] = useState(hasActiveChild);
+  const { setOpenMobile } = useSidebar();
 
   useEffect(() => {
     if (hasActiveChild) setOpen(true);
@@ -88,6 +90,7 @@ function NavCollapsibleItem({
               <SidebarMenuSubButton
                 className="hover:bg-primary/20 rounded-lg"
                 isActive={isActivePath(pathname, sub.href)}
+                onClick={() => setOpenMobile(false)}
                 render={<Link href={sub.href} />}
               >
                 <span>{sub.label}</span>
@@ -111,6 +114,14 @@ export default function AppSidebar({
   pathname: string;
   footer?: React.ReactNode;
 }) {
+  const { setOpenMobile } = useSidebar();
+
+  // Closes the mobile sidebar sheet whenever the route changes, including
+  // navigation from the footer links.
+  useEffect(() => {
+    setOpenMobile(false);
+  }, [pathname, setOpenMobile]);
+
   return (
     <Sidebar>
       <SidebarHeader className="p-4">
@@ -139,6 +150,7 @@ export default function AppSidebar({
                         isActive={
                           !!item.href && isActivePath(pathname, item.href)
                         }
+                        onClick={() => setOpenMobile(false)}
                         render={
                           item.href ? <Link href={item.href} /> : undefined
                         }

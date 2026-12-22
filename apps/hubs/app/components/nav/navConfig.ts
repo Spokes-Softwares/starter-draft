@@ -1,5 +1,5 @@
 import { SidebarMenuItemType } from "@repo/ui/components/composites-ui/sidebar";
-import { Bot, House, LucideBlocks } from "lucide-react";
+import { Bike, Package, Settings, Wrench } from "lucide-react";
 
 /* 
 Hubs should have: 
@@ -20,19 +20,22 @@ export const hubsSidebarMenuItems: {
     items: [
       { label: "Dashboard", href: "/dashboard" },
       {
-        icon: House,
+        icon: Wrench,
         label: "Maintenance",
         href: "/maintenance",
       },
       {
+        icon: Bike,
         label: "Assets",
         href: "/assets",
       },
       {
+        icon: Package,
         label: "Order parts",
         href: "/order-parts",
       },
       {
+        icon: Settings,
         label: "Settings",
         href: "/settings",
       },

@@ -6,7 +6,7 @@ export const operationsSidebarMenuItems: {
   items: SidebarMenuItemType[];
 }[] = [
   {
-    title: "Overviews",
+    title: "Menu",
     items: [
       { icon: LucideBlocks, label: "Dashboard", href: "/dashboard" },
       {
